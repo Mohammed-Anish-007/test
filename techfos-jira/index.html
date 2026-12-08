@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
+<meta name="description" content="Techfos Jira — projects and issue tracking for the Techfos team">
 <title>Techfos Jira</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -495,6 +496,8 @@ textarea.ititle:hover{background:var(--surface)} textarea.ititle:focus{outline:0
 .auth-card p{margin:0}
 .auth-card .form{width:100%}
 .auth-card .form input,.auth-card .form select{min-height:46px}
+.or-line{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:12px;align-self:stretch}
+.or-line::before,.or-line::after{content:"";flex:1;height:1px;background:var(--border)}
 .auth-err{background:var(--danger-50);color:var(--danger);border:1px solid var(--danger-200);border-radius:9px;padding:8px 12px;font-size:13px;font-weight:600}
 .auth-foot{margin-top:8px;align-self:stretch;justify-content:center}
 @media (max-width:900px){
@@ -840,6 +843,7 @@ const hashPw = (email, pw) => sha256('techfos-jira:' + String(email).trim().toLo
 
 /* ---------- identity ---------- */
 function currentMember(){
+  if (FB) return fbUser ? (S.members.find(m => m.id === fbUser.uid) || null) : null;
   if (mode === 'cloud'){ if (!me?.id) return {id: 'guest', name: 'Guest', role: 'admin', status: 'active', guest: true}; return S.members.find(m => m.id === me.id) || null; }
   return P.mid ? S.members.find(m => m.id === P.mid) || null : null;
 }
@@ -1275,11 +1279,11 @@ SH.notes = () => { const ns = myNotes(), seen = getSeen();
 SH.keys = () => drHd('Keyboard shortcuts') + `<section class="card"><div class="card-bd kbd-list"><kbd>C</kbd><span>Create an issue</span><kbd>/</kbd><span>Search issues</span><kbd>G</kbd><kbd style="margin-left:-8px">then B</kbd><span style="grid-column:2">Go to board (inside a project)</span><kbd>Esc</kbd><span>Close a panel</span><kbd>?</kbd><span>Show this list</span></div></section>`;
 SH.account = () => drHd('Your profile') + `<div class="dr-hero">${avatar(CU, 60)}<div><h3>${esc(CU.name)}</h3><div class="muted">${esc(CU.email || (mode === 'cloud' ? 'Signed in with your Claude account' : ''))}</div><div class="row" style="gap:6px;margin-top:8px">${status(CU.role === 'admin' ? 'violet' : 'info', ROLES[CU.role])}</div></div></div>
   ${CU.guest ? '' : `<section class="card"><div class="card-bd"><form class="form" id="profF"><div class="two"><label>Name<input id="pf_name" required value="${esc(CU.name)}"></label><label>Job title<input id="pf_title" value="${esc(CU.title || '')}"></label>${mode === 'local' ? `<label>New password<input id="pf_pw" type="password" minlength="4" autocomplete="new-password"></label>` : ''}</div><button class="btn pri" type="submit">Save</button></form></div></section>`}
-  <div class="act-row"><button data-act="theme"><span class="sq blue">${I(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon', 18)}</span>${document.documentElement.dataset.theme === 'dark' ? 'Light theme' : 'Dark theme'}</button><button data-act="keys"><span class="sq gray">${I('keyboard', 18)}</span>Shortcuts</button>${mode === 'local' ? `<button data-act="logout"><span class="sq red">${I('logout', 18)}</span>Sign out</button>` : ''}</div>`;
+  <div class="act-row"><button data-act="theme"><span class="sq blue">${I(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon', 18)}</span>${document.documentElement.dataset.theme === 'dark' ? 'Light theme' : 'Dark theme'}</button><button data-act="keys"><span class="sq gray">${I('keyboard', 18)}</span>Shortcuts</button>${FB ? `<button data-act="fb-reset-me"><span class="sq amber">${I('lock', 18)}</span>Change password</button>` : ''}${mode === 'local' || FB ? `<button data-act="logout"><span class="sq red">${I('logout', 18)}</span>Sign out</button>` : ''}</div>`;
 SH.sprint = () => { const g = sheet.id ? sprint(sheet.id) : null, p = proj(R.pid), n = S.sprints.filter(s => s.project === p.id).length + 1;
   return drHd(g ? 'Edit sprint' : 'Create sprint') + `<section class="card"><div class="card-bd"><form class="form" id="sprintF"><label>Name<input id="sp_name" required value="${esc(g?.name || `${p.key} Sprint ${n}`)}"></label><label>Sprint goal<input id="sp_goal" value="${esc(g?.goal || '')}" placeholder="What should this sprint achieve?"></label>
     <div class="two"><label>Start<input id="sp_start" type="date" value="${esc(g?.start || today())}"></label><label>End<input id="sp_end" type="date" value="${esc(g?.end || addDays(today(), 13))}"></label></div><button class="btn pri" type="submit">Save</button></form></div></section>`; };
-SH.madd = () => drHd('Add people') + (mode === 'cloud' ? `<div class="note info">${I('users', 16)}<span>Search people in your organisation and add them. Then share this page with them from the Share menu so they can open it.</span></div>
+SH.madd = () => drHd('Add people') + (FB ? fbInviteHTML() : mode === 'cloud' ? `<div class="note info">${I('users', 16)}<span>Search people in your organisation and add them. Then share this page with them from the Share menu so they can open it.</span></div>
   <label class="searchbox">${I('search', 16)}<input id="ms_q" placeholder="Search by name" autocomplete="off" value="${esc(sheet.q || '')}"></label>
   <div class="list">${(sheet.hits || []).map(h => { const ex = member(h.id); return `<div class="li">${avatar({id: h.id, name: h.name || '?'}, 32)}<div class="body"><div class="t1">${esc(h.name || 'No name')}${h.guest ? ' <span class="pill">Guest</span>' : ''}</div></div>${ex ? status('good', 'Member') : `<button class="btn sm pri" data-act="m-invite" data-id="${esc(h.id)}" data-name="${esc(h.name || '')}">${I('plus', 14)} Add</button>`}</div>`; }).join('') || `<div class="empty">${sheet.searching ? 'Searching…' : 'Type a name'}</div>`}</div>`
   : `<div class="note info">${I('lock', 16)}<span>Create an account on this device. The person signs in with this email and password.</span></div>
@@ -1290,7 +1294,7 @@ SH.medit = () => { const m = member(sheet.id); if (!m) return closeMissing();
   <section class="card"><div class="card-bd"><form class="form" id="meditF"><div class="two"><label>Name<input id="me_name" required value="${esc(m.name)}"></label><label>Job title<input id="me_title" value="${esc(m.title || '')}"></label>
   <label>Role<select id="me_role" ${m.id === CU.id ? 'disabled' : ''}>${Object.entries(ROLES).map(([k, l]) => `<option value="${k}" ${m.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>${mode === 'local' ? `<label>New password (optional)<input id="me_pw" minlength="4"></label>` : ''}</div><button class="btn pri" type="submit">Save</button></form></div></section>
   ${m.id !== CU.id ? `<button class="btn ${armed === 'm-remove' ? 'armed' : 'bad'}" data-act="m-remove" data-id="${m.id}">${I('trash', 16)} ${armed === 'm-remove' ? 'Press again to remove' : 'Remove from workspace'}</button>` : ''}`; };
-SH.ws = () => drHd('Workspace settings') + `<section class="card"><div class="card-bd"><form class="form" id="wsF"><label>Workspace name<input id="ws_name" required value="${esc(S.ws.name || '')}"></label><button class="btn pri" type="submit">Save</button></form></div></section>
+SH.ws = () => drHd('Workspace settings') + `<section class="card"><div class="card-bd"><form class="form" id="wsF"><label>Workspace name<input id="ws_name" required value="${esc(S.ws.name || '')}"></label>${FB ? `<label>Allowed email domain (optional)<input id="ws_domain" value="${esc(S.ws.domain || '')}" placeholder="techfos.com"><span class="muted" style="font-weight:400;font-size:12px">Only people with this email domain can ask to join. Invited people can always join.</span></label>` : ''}<button class="btn pri" type="submit">Save</button></form></div></section>
   <section class="card"><div class="card-hd"><h2>Backup</h2></div><div class="card-bd row"><button class="btn" data-act="backup">${I('download', 16)} Download backup (JSON)</button>${mode === 'local' ? `<label class="btn" style="cursor:pointer">${I('refresh', 16)} Restore backup<input type="file" accept=".json,application/json" id="restoreIn" hidden></label>` : ''}</div></section>
   ${S.ws.demo ? `<section class="card"><div class="card-hd"><h2>Sample data</h2></div><div class="card-bd row"><span class="muted" style="flex:1;min-width:200px">Remove the sample projects, issues and demo people. Your own account stays.</span><button class="btn ${armed === 'clear-demo' ? 'armed' : 'bad'}" data-act="clear-demo">${I('trash', 16)} ${armed === 'clear-demo' ? 'Press again to clear' : 'Clear sample data'}</button></div></section>` : ''}`;
 
@@ -1333,9 +1337,11 @@ let authTab = 'login', authErr = '';
 function authHTML(){
   const brand = `<div class="auth-brand"><div class="row" style="gap:12px"><span class="sb-logo" style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18)">${I('layers', 24)}</span><div><b style="font-size:21px">Techfos Jira</b><div style="opacity:.8;font-size:13px">Projects & issue tracking</div></div></div>
     <h2>Plan, track and ship work — together</h2><ul>${[['board', 'Scrum and Kanban boards with drag & drop'], ['zap', 'Sprints, backlog, burndown and velocity'], ['timeline', 'Epics on a timeline'], ['msg', 'Comments, @mentions and notifications']].map(([ic, l]) => `<li><span>${I(ic, 16)}</span>${l}</li>`).join('')}</ul>
-    <small>${mode === 'cloud' ? 'You sign in with your Claude account' : 'Data stays on this computer'} · Techfos internal tool, not affiliated with Atlassian</small></div>`;
+    <small>${FB ? 'Secure sign-in · data synced for your whole team' : mode === 'cloud' ? 'You sign in with your Claude account' : 'Data stays on this computer'} · Techfos internal tool, not affiliated with Atlassian</small></div>`;
   let form;
-  if (mode === 'cloud'){
+  if (FB && !fbUser) form = fbAuthForm();
+  else if (FB && !CU) form = fbJoinForm();
+  else if (mode === 'cloud'){
     if (!CU) form = `<h1>Join ${esc(S.ws.name || 'the workspace')}</h1><p class="muted">First time here? Tell your team who you are.</p>
       <form class="form" id="joinF"><label>Full name<input id="j_name" required value="${esc(me?.name || '')}" autocomplete="name"></label><label>Job title<input id="j_title" placeholder="e.g. Developer, Designer, Ops"></label><button class="btn pri lg wide" type="submit">Join workspace ${I('chev-r', 16)}</button></form>
       <p class="muted" style="font-size:12.5px">${S.members.some(m => !m.demo && m.role === 'admin') ? 'An admin approves new members.' : 'You are the first person here — you will be the admin.'}</p>`;
@@ -1355,7 +1361,7 @@ function authHTML(){
       ${S.members.some(m => m.demo) ? `<div class="note info" style="font-size:12.5px">${I('alert', 16)}<span>Sample account: <b>admin@demo.local</b> / <b>demo123</b></span></div>` : ''}`
     : `<h1>Create your account</h1><p class="muted">An admin approves new accounts before you can sign in.</p><form class="form" id="signupF"><label>Full name<input id="su_name" required autocomplete="name"></label><div class="two"><label>Email<input id="su_email" type="email" required autocomplete="email"></label><label>Password<input id="su_pw" type="password" required minlength="4" autocomplete="new-password"></label></div><label>Job title<input id="su_title"></label>${authErr ? `<div class="auth-err">${esc(authErr)}</div>` : ''}<button class="btn pri lg wide" type="submit">Request access</button></form>`}`;
   }
-  return `<div class="auth">${brand}<div class="auth-form"><div class="auth-card">${form}</div></div></div>`;
+  return `<div class="auth">${brand}<div class="auth-form"><div class="auth-card">${form}${FB && fbUser ? `<button class="btn ghost sm" data-act="logout" type="button">${I('logout', 14)} Sign out (${esc(fbUser.email || '')})</button>` : ''}</div></div></div>`;
 }
 function renderAuth(){ const root = document.getElementById('lockRoot'), vals = {}; root.querySelectorAll('input,select').forEach(x => { if (x.id) vals[x.id] = x.value; }); const f = document.activeElement?.id;
   root.innerHTML = authHTML(); for (const k in vals){ const x = document.getElementById(k); if (x && !x.value) x.value = vals[k]; } if (f) document.getElementById(f)?.focus(); }
@@ -1382,6 +1388,7 @@ function sidebarHTML(){
 }
 function render(){
   CU = currentMember();
+  if (loading && !CU){ document.getElementById('sidebar').innerHTML = ''; document.getElementById('lockRoot').innerHTML = `<div class="auth"><div class="auth-form" style="grid-column:1/-1"><div class="auth-card" style="align-items:center"><span class="spin">${I('refresh', 28)}</span><b>Loading Techfos Jira…</b></div></div></div>`; return; }
   if (needAuth()){ document.getElementById('main').innerHTML = ''; document.getElementById('sidebar').innerHTML = ''; document.getElementById('sheetRoot').innerHTML = ''; document.getElementById('modalRoot').innerHTML = ''; renderAuth(); return; }
   if (document.querySelector('#lockRoot .auth')) document.getElementById('lockRoot').innerHTML = '';
   if (R.v === 'p' && !proj(R.pid)) R = {v: 'projects'};
@@ -1497,7 +1504,7 @@ document.addEventListener('click', e => {
     case 'ws-settings': sheet = {k: 'ws'}; break;
     case 'backup': saveFile(`techfos-jira-backup-${today()}.json`, JSON.stringify({ws: S.ws, members: S.members.map(m => ({...m, pw: undefined})), projects: S.projects, issues: S.issues, comments: S.comments, sprints: S.sprints, history: S.history, filters: S.filters}, null, 1), 'application/json'); return;
     case 'clear-demo': if (wasArmed === 'clear-demo'){ for (const c of ['projects','issues','comments','sprints','history','filters']) for (const o of [...S[c]]) if (o.demo) remove(c, o.id); for (const c of ['issues','sprints']) for (const o of [...S[c]]) if (!proj(o.project)) remove(c, o.id); for (const m of [...S.members]) if (m.demo && m.id !== CU.id) remove('members', m.id); S.ws = {...S.ws, demo: false}; putWs(); armed = null; sheet = null; R = {v: 'projects'}; setHash(); toast('Sample data cleared'); } else armed = 'clear-demo'; break;
-    case 'logout': P.mid = null; savePrefs(); sheet = null; modal = null; authErr = ''; authTab = 'login'; R = {v: 'work'}; setHash(); break;
+    case 'logout': if (FB){ sheet = null; modal = null; authTab = 'login'; fbAuth.signOut(); return; } P.mid = null; savePrefs(); sheet = null; modal = null; authErr = ''; authTab = 'login'; R = {v: 'work'}; setHash(); break;
     case 'auth-tab': authTab = el.dataset.v; authErr = ''; break;
     case 'load-demo': { const d = seed(); for (const c of COLLS) for (const o of d[c]) put(c, o); S.ws = d.ws; putWs(); toast('Sample workspace loaded'); break; }
     default: return;
@@ -1538,6 +1545,7 @@ document.addEventListener('change', e => {
 });
 const formHandler = e => {
   e.preventDefault();
+  if (fbForm(e.target)) return;
   const f = e.target.id, v = id => document.getElementById(id)?.value?.trim() ?? '';
   const icf = e.target.dataset?.icf;
   if (icf !== undefined){ const title = e.target.title.value.trim(); if (!title) return; const i = createIssue({project: R.pid, title, type: e.target.type.value, sprint: icf || null}); e.target.title.value = ''; toast(`${i.key} created`); render(); setTimeout(() => document.querySelector(`[data-icf="${icf}"] input`)?.focus(), 10); return; }
@@ -1570,7 +1578,7 @@ const formHandler = e => {
     const id = uid(); put('members', {id, name: v('ma_name'), email, pw: hashPw(email, v('ma_pw')), title: v('ma_title'), role: v('ma_role'), status: 'active', color: hue(id), joined: nowISO()}); sheet = null; toast('Account created — share the email and password with them'); render(); return; }
   if (f === 'meditF'){ const m = member(sheet.id), n = {...m, name: v('me_name'), title: v('me_title')}; if (m.id !== CU.id) n.role = v('me_role'); if (mode === 'local' && v('me_pw')) n.pw = hashPw(m.email, v('me_pw')); put('members', n); sheet = null; toast('Saved'); render(); return; }
   if (f === 'profF'){ const n = {...CU, name: v('pf_name') || CU.name, title: v('pf_title')}; if (mode === 'local' && v('pf_pw')) n.pw = hashPw(CU.email, v('pf_pw')); put('members', n); sheet = null; toast('Profile saved'); render(); return; }
-  if (f === 'wsF'){ S.ws = {...S.ws, name: v('ws_name')}; putWs(); sheet = null; toast('Saved'); render(); return; }
+  if (f === 'wsF'){ S.ws = {...S.ws, name: v('ws_name'), ...(FB ? {domain: v('ws_domain').toLowerCase().replace(/^@/, '')} : {})}; putWs(); sheet = null; toast('Saved'); render(); return; }
   if (f === 'joinF'){ const anyAdmin = S.members.some(m => !m.demo && m.role === 'admin' && m.status === 'active'); const base = CU && CU.status === 'invited' ? CU : {id: me.id, role: 'member', color: hue(me.id), joined: nowISO()};
     const n = {...base, name: v('j_name') || me?.name || 'Member', title: v('j_title'), status: base.status === 'invited' || isOwnerFlag || !anyAdmin ? 'active' : 'pending'}; if (isOwnerFlag || !anyAdmin) n.role = 'admin';
     if (!S.ws.name && n.role === 'admin'){ S.ws = {...S.ws, name: (me?.name || 'Team') + "'s workspace"}; putWs(); } put('members', n); render(); return; }
@@ -1664,8 +1672,109 @@ function seed(){
 }
 
 /* ================= BOOT ================= */
+/* ================= FIREBASE (own website) =================
+   When config.js provides window.TECHFOS_FIREBASE_CONFIG, the app signs people in with Firebase Authentication
+   and keeps the workspace in Cloud Firestore. firestore.rules enforces roles on the server. */
+let FB = false, fbAuth = null, fbUser = null, wsExists = false, myInvite = null, dataSubs = false, unsubs = [], authMsg = '';
+function loadScript(src){ return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src)); document.head.appendChild(s); }); }
+const fbErr = e => ({'auth/invalid-credential': 'Wrong email or password', 'auth/invalid-login-credentials': 'Wrong email or password', 'auth/wrong-password': 'Wrong email or password', 'auth/user-not-found': 'No account uses this email', 'auth/email-already-in-use': 'This email already has an account — sign in instead',
+  'auth/weak-password': 'Use a password of at least 6 characters', 'auth/invalid-email': 'That email address is not valid', 'auth/too-many-requests': 'Too many attempts — wait a minute and try again', 'auth/popup-closed-by-user': 'Google sign-in was closed', 'auth/popup-blocked': 'Allow pop-ups for this site to use Google sign-in',
+  'auth/network-request-failed': 'No internet connection', 'auth/operation-not-allowed': 'This sign-in method is not turned on in Firebase', 'permission-denied': 'You do not have permission to do that'}[e?.code] || e?.message || 'Something went wrong');
+async function bootFirebase(cfg){
+  FB = true; mode = 'cloud'; loading = true; S = blank(); render();
+  const base = cfg.sdkBase || 'https://www.gstatic.com/firebasejs/10.12.2/';
+  try{ for (const f of ['firebase-app-compat.js', 'firebase-auth-compat.js', 'firebase-firestore-compat.js']) await loadScript(base + f); }
+  catch(e){ loading = false; document.getElementById('lockRoot').innerHTML = `<div class="auth"><div class="auth-form" style="grid-column:1/-1"><div class="auth-card"><span class="stat-ic red" style="width:56px;height:56px">${I('alert', 26)}</span><h1>Can't reach the server</h1><p class="muted">Check your internet connection, then reload the page.</p></div></div></div>`; return; }
+  const {sdkBase, useEmulator, ...appCfg} = cfg;
+  firebase.initializeApp(appCfg); fbAuth = firebase.auth(); db = firebase.firestore();
+  if (useEmulator){ fbAuth.useEmulator('http://127.0.0.1:9099', {disableWarnings: true}); db.useEmulator('127.0.0.1', 8080); }
+  else { try{ db.enablePersistence({synchronizeTabs: true}).catch(() => {}); }catch(e){} }
+  fbAuth.onAuthStateChanged(u => {
+    for (const f of unsubs) try{ f(); }catch(e){}
+    unsubs = []; dataSubs = false; S = blank(); S.invites = []; fbUser = u; myInvite = null; wsExists = false; authErr = '';
+    me = u ? {id: u.uid, name: u.displayName || (u.email || '').split('@')[0], email: (u.email || '').toLowerCase()} : null;
+    if (!u){ loading = false; render(); return; }
+    loading = true; render();
+    let pend = 3; const done = () => { if (--pend <= 0){ loading = false; schedule(); } };
+    db.collection('invites').doc(me.email || '-').get().then(d => { myInvite = d.exists ? d.data() : null; done(); }, () => done());
+    let f1 = true, f2 = true;
+    unsubs.push(db.doc('config/workspace').onSnapshot(s => { wsExists = s.exists; S.ws = s.exists ? s.data() : {name: ''}; isOwnerFlag = S.ws.owner === u.uid; if (f1){ f1 = false; done(); } schedule(); }, () => { if (f1){ f1 = false; done(); } }));
+    unsubs.push(db.collection('members').doc(u.uid).onSnapshot({includeMetadataChanges: true}, s => { const m = s.exists ? {...s.data(), id: s.id} : null;
+      if (!dataSubs) S.members = m ? [m] : [];
+      if (m && m.status === 'active' && !dataSubs && !s.metadata.hasPendingWrites) startDataSubs();
+      if (m && m.status !== 'active' && dataSubs){ for (const f of unsubs.splice(2)) try{ f(); }catch(e){} dataSubs = false; S.members = [m]; }
+      if (f2){ f2 = false; done(); } schedule(); }, () => { if (f2){ f2 = false; done(); } }));
+  });
+}
+function startDataSubs(){
+  dataSubs = true; loading = true; let pend = COLLS.length; const done = () => { if (--pend <= 0){ loading = false; readHash(); schedule(); } };
+  const sub = (c, tries = 0) => { let first = true; const q = c === 'history' ? db.collection(c).orderBy('at', 'desc').limit(1500) : db.collection(c);
+    unsubs.push(q.onSnapshot(snap => { S[c] = snap.docs.map(d => ({...d.data(), id: d.id})); if (first){ first = false; done(); } schedule(); },
+      err => { if (err?.code === 'permission-denied' && tries < 4 && dataSubs){ setTimeout(() => { if (dataSubs) sub(c, tries + 1); }, 800 * (tries + 1)); return; } if (first){ first = false; done(); } if (err?.code !== 'permission-denied') toast('Sync problem (' + (err?.code || 'error') + ')'); })); };
+  for (const c of COLLS) sub(c);
+  unsubs.push(db.collection('invites').onSnapshot(s => { S.invites = s.docs.map(d => ({...d.data(), id: d.id})); schedule(); }, () => {}));
+}
+function fbAuthForm(){
+  const google = `<button class="btn wide lg" data-act="fb-google" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3A12 12 0 1 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 1 0 44 24c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8A12 12 0 0 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 0 0 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>Continue with Google</button>
+    <div class="or-line"><span>or use email</span></div>`;
+  const msg = (authErr ? `<div class="auth-err">${esc(authErr)}</div>` : '') + (authMsg ? `<div class="note info" style="font-size:13px">${I('ok', 16)}<span>${esc(authMsg)}</span></div>` : '');
+  return `<div class="tabs" style="align-self:stretch"><button class="${authTab === 'login' ? 'on' : ''}" data-act="auth-tab" data-v="login" style="flex:1">Sign in</button><button class="${authTab === 'signup' ? 'on' : ''}" data-act="auth-tab" data-v="signup" style="flex:1">Create account</button></div>
+  ${authTab === 'login' ? `<h1>Welcome back</h1><p class="muted">Sign in to your Techfos Jira workspace</p>${google}
+    <form class="form" id="fbLoginF"><label>Email<input id="fl_email" type="email" required autocomplete="username"></label><label>Password<input id="fl_pw" type="password" required autocomplete="current-password"></label>${msg}<button class="btn pri lg wide" type="submit">Sign in ${I('chev-r', 16)}</button></form>
+    <button class="btn ghost sm" data-act="fb-reset" type="button">Forgot password?</button>`
+  : `<h1>Create your account</h1><p class="muted">Use your work email. An admin lets you in.</p>${google}
+    <form class="form" id="fbSignupF"><label>Full name<input id="fs_name" required autocomplete="name"></label><label>Email<input id="fs_email" type="email" required autocomplete="email"></label><label>Password<input id="fs_pw" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters"></label>${msg}<button class="btn pri lg wide" type="submit">Create account</button></form>`}`;
+}
+function fbJoinForm(){
+  if (!wsExists) return `<h1>Create your workspace</h1><p class="muted">You're the first person here, so you will be the admin.</p><form class="form" id="joinF"><label>Workspace name<input id="j_ws" required placeholder="e.g. Techfos"></label><label>Full name<input id="j_name" required value="${esc(me?.name || '')}"></label><label>Job title<input id="j_title"></label><button class="btn pri lg wide" type="submit">Create workspace</button></form>`;
+  if (myInvite && !fbUser.emailVerified) return `<span class="stat-ic blue" style="width:56px;height:56px">${I('msg', 26)}</span><h1>Verify your email</h1><p class="muted">You're invited as <b>${ROLES[myInvite.role] || 'Member'}</b>. We sent a link to <b>${esc(fbUser.email)}</b>. Open it, then come back here.</p><button class="btn pri lg wide" data-act="fb-refresh" type="button">I've verified — continue</button><button class="btn ghost" data-act="fb-verify" type="button">Send the link again</button>`;
+  const dom = (S.ws.domain || '').toLowerCase();
+  if (!myInvite && dom && !(me.email || '').endsWith('@' + dom)) return `<span class="stat-ic red" style="width:56px;height:56px">${I('lock', 26)}</span><h1>Ask for an invite</h1><p class="muted">Only <b>@${esc(dom)}</b> addresses can request access to ${esc(S.ws.name || 'this workspace')}. Ask an admin to invite <b>${esc(me.email)}</b>.</p>`;
+  return `<h1>${myInvite ? "You're invited" : 'Join ' + esc(S.ws.name || 'the workspace')}</h1><p class="muted">${myInvite ? `You will join as <b>${ROLES[myInvite.role] || 'Member'}</b>.` : 'An admin approves new members.'}</p><form class="form" id="joinF"><label>Full name<input id="j_name" required value="${esc(myInvite?.name || me?.name || '')}"></label><label>Job title<input id="j_title"></label><button class="btn pri lg wide" type="submit">${myInvite ? 'Join workspace' : 'Request access'}</button></form>`;
+}
+async function fbJoin(){
+  const v = id => document.getElementById(id)?.value?.trim() ?? '';
+  const base = {id: fbUser.uid, name: v('j_name') || me.name, title: v('j_title'), email: me.email, color: hue(fbUser.uid), joined: nowISO()};
+  try{
+    if (!wsExists){ await db.doc('config/workspace').set({name: v('j_ws') || 'Techfos', owner: fbUser.uid, demo: false, domain: ''}); await db.collection('members').doc(fbUser.uid).set({...base, role: 'admin', status: 'active'}); }
+    else if (myInvite && fbUser.emailVerified) await db.collection('members').doc(fbUser.uid).set({...base, role: myInvite.role, status: 'active'});
+    else await db.collection('members').doc(fbUser.uid).set({...base, role: 'member', status: 'pending'});
+  }catch(e){ toast(fbErr(e)); }
+}
+function fbInviteHTML(){
+  const inv = (S.invites || []).slice().sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+  return `<div class="note info">${I('users', 16)}<span>Invite people by email. Send them the website link — when they create an account with that email and verify it, they join straight away with the role you chose.</span></div>
+  <section class="card"><div class="card-bd"><form class="form" id="inviteF"><div class="two"><label>Email<input id="iv_email" type="email" required autocomplete="off"></label><label>Name<input id="iv_name" autocomplete="off"></label>
+    <label>Role<select id="iv_role">${Object.entries(ROLES).map(([k, l]) => `<option value="${k}" ${k === 'member' ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div><button class="btn pri" type="submit">${I('plus', 16)} Invite</button></form></div></section>
+  <h3 class="dr-sec">Open invites</h3><div class="list">${inv.map(i => { const joined = S.members.some(m => (m.email || '') === i.id); return `<div class="li">${avatar({id: i.id, name: i.name || i.id}, 30)}<div class="body"><div class="t1">${esc(i.name || i.id)}</div><div class="t2">${esc(i.id)} · ${ROLES[i.role] || i.role}</div></div>${joined ? status('good', 'Joined') : status('info', 'Invited')}<button class="btn sm" data-act="inv-copy" data-id="${esc(i.id)}">${I('copy', 14)} Copy message</button><button class="btn sm bad" data-act="inv-del" data-id="${esc(i.id)}">Revoke</button></div>`; }).join('') || `<div class="empty">No open invites</div>`}</div>`;
+}
+const inviteText = email => `You're invited to ${S.ws.name || 'our workspace'} on Techfos Jira. Open ${location.origin + location.pathname} and create an account with ${email}.`;
+function copyText(t){ try{ navigator.clipboard.writeText(t).then(() => toast('Invite message copied'), () => toast(t)); }catch(e){ toast(t); } }
+function fbForm(form){
+  if (!FB) return false;
+  const v = id => document.getElementById(id)?.value?.trim() ?? '';
+  if (form.id === 'fbLoginF'){ authErr = ''; authMsg = ''; fbAuth.signInWithEmailAndPassword(v('fl_email'), document.getElementById('fl_pw').value).catch(e => { authErr = fbErr(e); renderAuth(); }); return true; }
+  if (form.id === 'fbSignupF'){ authErr = ''; authMsg = ''; const name = v('fs_name');
+    fbAuth.createUserWithEmailAndPassword(v('fs_email'), document.getElementById('fs_pw').value).then(async c => { try{ await c.user.updateProfile({displayName: name}); }catch(e){} if (me) me.name = name; try{ await c.user.sendEmailVerification(); }catch(e){} render(); }).catch(e => { authErr = fbErr(e); renderAuth(); }); return true; }
+  if (form.id === 'joinF'){ fbJoin(); return true; }
+  if (form.id === 'inviteF'){ const email = v('iv_email').toLowerCase(); if (!email) return true;
+    db.collection('invites').doc(email).set({email, name: v('iv_name'), role: v('iv_role'), by: CU.id, at: nowISO()}).then(() => { form.reset(); }, e => toast(fbErr(e))); copyText(inviteText(email)); return true; }
+  return false;
+}
+document.addEventListener('click', e => {
+  if (!FB) return; const el = e.target.closest('[data-act]'); if (!el) return; const a = el.dataset.act;
+  if (a === 'fb-google'){ authErr = ''; fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(err => { authErr = fbErr(err); renderAuth(); }); }
+  else if (a === 'fb-reset'){ const em = document.getElementById('fl_email')?.value?.trim(); if (!em){ authErr = 'Type your email above, then press "Forgot password?"'; renderAuth(); return; } fbAuth.sendPasswordResetEmail(em).then(() => { authErr = ''; authMsg = `We sent a password reset link to ${em}.`; renderAuth(); }, err => { authErr = fbErr(err); renderAuth(); }); }
+  else if (a === 'fb-reset-me'){ fbAuth.sendPasswordResetEmail(fbUser.email).then(() => toast(`Password reset link sent to ${fbUser.email}`), err => toast(fbErr(err))); }
+  else if (a === 'fb-verify'){ fbUser.sendEmailVerification().then(() => toast('Verification link sent'), err => toast(fbErr(err))); }
+  else if (a === 'fb-refresh'){ fbUser.reload().then(() => fbUser.getIdToken(true)).then(() => { fbUser = fbAuth.currentUser; render(); if (!fbUser.emailVerified) toast('Not verified yet — open the link in your email first'); }); }
+  else if (a === 'inv-del'){ db.collection('invites').doc(el.dataset.id).delete().catch(err => toast(fbErr(err))); }
+  else if (a === 'inv-copy'){ copyText(inviteText(el.dataset.id)); }
+});
+
 async function boot(){
   if (P.theme) document.documentElement.dataset.theme = P.theme;
+  const fbc = window.TECHFOS_FIREBASE_CONFIG; if (fbc && fbc.apiKey){ bootFirebase(fbc); return; }
   if (window.claude && typeof window.claude.use === 'function'){
     loading = true; render();
     const use = n => window.claude.use(n).catch(() => null);

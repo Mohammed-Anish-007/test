@@ -2,6 +2,9 @@
 
 A Jira-style work tracker for teams: projects, boards, sprints, epics, issues, comments and reports. An independent project of its own.
 
+## Go live
+See **[DEPLOY.md](DEPLOY.md)** — Firebase sign-in, shared database, security rules, hosting on your own domain, backups and costs.
+
 ## Open it
 | Where | How | Accounts |
 |---|---|---|
@@ -28,6 +31,6 @@ A Jira-style work tracker for teams: projects, boards, sprints, epics, issues, c
 - In the shared online version, roles are enforced by the app; anyone the page is shared with can technically change data.
 
 ## Development
-Edit `src/techfos-jira.html`, then run `./build.sh` to regenerate `index.html`.
+Edit `src/techfos-jira.html`, then run `./build.sh` to regenerate `index.html` (desktop) and `public/index.html` (website). Security rules live in `firestore.rules`; tests in `tests/`.
 
 Techfos Jira is an internal tool and is not affiliated with Atlassian.
