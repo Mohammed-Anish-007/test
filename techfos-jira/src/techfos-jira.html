@@ -599,7 +599,7 @@ textarea.ititle:hover{background:var(--surface)} textarea.ititle:focus{outline:0
 .star{border:0;background:none;padding:4px;color:var(--faint);border-radius:6px;display:inline-flex}
 .star.on{color:#f59e0b}
 .star:hover{background:var(--hover)}
-.colrow{display:grid;grid-template-columns:auto minmax(0,1fr) 150px auto auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-2)}
+.colrow{display:grid;grid-template-columns:auto minmax(0,1fr) 140px 64px auto auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-2)}
 .colrow input,.colrow select{font:inherit;font-size:13.5px;border:1px solid var(--border);border-radius:8px;padding:7px 10px;background:var(--surface);color:var(--ink);min-width:0}
 .wl{display:flex;align-items:center;gap:10px;font-size:13px}
 .linkrow{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--border-2);font-size:13.5px}
@@ -613,6 +613,59 @@ textarea.ititle:hover{background:var(--surface)} textarea.ititle:focus{outline:0
 .crumbs button:hover{color:var(--primary)}
 @media (max-width:900px){.tl-grid{grid-template-columns:170px minmax(0,1fr)} .colrow{grid-template-columns:minmax(0,1fr) 120px auto auto}.colrow .grip,.colrow .cnt2{display:none}}
 @media (max-width:720px){.tb-search{display:none} .btn-create span{display:none} .btn-create{padding:0 12px}}
+
+/* ---------- daily tools ---------- */
+[hidden]{display:none!important}
+body.has-bulk .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.tb-search{cursor:pointer;text-align:left}
+.tb-search .tb-ph{flex:1;color:var(--faint);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pal{width:min(680px,100%);background:var(--surface);border-radius:14px;box-shadow:var(--shadow-lg);overflow:hidden;display:flex;flex-direction:column;animation:pop .14s ease-out;align-self:flex-start}
+.pal-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border);color:var(--faint)}
+.pal-in input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink);min-width:0}
+.pal-in kbd,.pal-ft kbd{font:600 11px var(--f-body);border:1px solid var(--border);border-radius:5px;padding:1px 6px;color:var(--muted);background:var(--surface-2)}
+.pal-list{max-height:56vh;overflow-y:auto;padding:6px}
+.pal-i{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:9px 10px;border-radius:9px;font-size:14px;color:var(--ink);min-width:0}
+.pal-i.on,.pal-i:hover{background:var(--primary-50)}
+.pal-ic{width:22px;height:22px;border-radius:6px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--muted);flex:none}
+.pal-l{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pal-s{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);flex:none;max-width:45%;overflow:hidden;white-space:nowrap}
+.pal-ft{display:flex;gap:16px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+.pal-ft b{color:var(--primary)}
+.timer-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--danger-200);background:var(--danger-50);color:var(--danger);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;flex:none}
+.timer-pill .rec,.timer-on .num::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--danger);display:inline-block;animation:blink 1.2s infinite}
+.timer-on{border-color:var(--danger-200);color:var(--danger);background:var(--danger-50)}
+.timer-on .num::before{margin-right:6px;vertical-align:middle}
+@keyframes blink{50%{opacity:.25}}
+.toast{display:flex;align-items:center;gap:12px}
+.toast-btn{border:0;background:none;color:var(--primary-100);font-weight:700;padding:0 4px;text-decoration:underline}
+.md p{margin:0 0 6px} .md p:last-child{margin-bottom:0}
+.md ul,.md ol{margin:2px 0 8px;padding-left:22px} .md li{margin:2px 0}
+.md ul.md-tasks{list-style:none;padding-left:2px} .md-tasks li{display:flex;gap:8px;align-items:flex-start} .md-tasks li.on{color:var(--muted);text-decoration:line-through}
+.md-tasks input{margin-top:4px;width:15px;height:15px;accent-color:var(--success);cursor:pointer}
+.md code{font:12.5px ui-monospace,Menlo,monospace;background:var(--surface-2);border:1px solid var(--border-2);border-radius:5px;padding:0 4px}
+.md pre{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;overflow-x:auto;margin:4px 0 8px} .md pre code{border:0;padding:0;background:none}
+.md blockquote{margin:4px 0;padding:2px 12px;border-left:3px solid var(--border);color:var(--muted)}
+.md .md-h{font-weight:700;margin:8px 0 4px} .md .md-h1{font-size:17px} .md .md-h2{font-size:15.5px} .md .md-h3{font-size:14px}
+.md .md-gap{height:6px} .md a{color:var(--primary)}
+.idesc.md{white-space:normal}
+.cmt-b.md{white-space:normal}
+.ilink{border:0;background:var(--primary-50);color:var(--primary);font:600 12.5px var(--f-body);border-radius:5px;padding:0 5px;cursor:pointer}
+.md-hint{font-size:11.5px;color:var(--faint);font-family:ui-monospace,Menlo,monospace}
+.mbox{position:absolute;left:42px;right:0;top:auto;z-index:5;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow-lg);padding:4px;display:flex;flex-direction:column;margin-top:4px}
+.mbox button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:7px 8px;border-radius:7px;font-size:13.5px;text-align:left;color:var(--ink)}
+.mbox button small{color:var(--muted);margin-left:auto;font-size:12px}
+.mbox button.on,.mbox button:hover{background:var(--primary-50)}
+textarea.drafted{border-color:var(--warning-200)!important}
+.selc{width:36px} .selbox{width:16px;height:16px;accent-color:var(--primary);cursor:pointer}
+.tbl tbody tr[data-sel],.tbl tbody tr.sel{background:var(--primary-50)}
+.bulkbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:65;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);padding:10px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:min(920px,calc(100% - 32px))}
+.bulkbar b{font-size:13.5px;margin-right:4px}
+.bcol-hd.wip-over{color:var(--danger)} .bcol-hd.wip-over .bcount{background:var(--danger-50);color:var(--danger);border-color:var(--danger-200)}
+.wipin{font:inherit;font-size:13px;border:1px solid var(--border);border-radius:8px;padding:6px 6px;background:var(--surface);color:var(--ink);width:100%;min-width:0}
+.su-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.su-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.tb-search{display:flex;max-width:none} .tb-search .tb-ph,.tb-search kbd{display:none} .tb-search{flex:none;width:40px;padding:0;justify-content:center} .pal-s{display:none} .pal-ft{display:none}}
+
 /* ---------- responsive ---------- */
 @media (max-width:1180px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))} .quick{grid-template-columns:repeat(3,minmax(0,1fr))} .grid2,.grid2.even{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1024px){
@@ -651,8 +704,9 @@ textarea.ititle:hover{background:var(--surface)} textarea.ititle:focus{outline:0
 <div class="app">
   <header class="topbar">
     <button class="iconbtn hamb" data-act="nav-toggle" aria-label="Menu"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <form class="tb-search" id="tbF" role="search"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="tb_q" placeholder="Search issues or type a key, e.g. WEB-5" autocomplete="off" aria-label="Search"><kbd>/</kbd></form>
+    <button class="tb-search" id="palBtn" data-act="pal" type="button" aria-label="Search or jump to"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="tb-ph">Search, jump to, or create…</span><kbd>Ctrl K</kbd></button>
     <button class="btn-create" id="createBtn" data-act="create"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>Create</span></button>
+    <button class="timer-pill" id="timerPill" data-act="timer-open" hidden aria-label="Running timer"></button>
     <span class="sp"></span>
     <button class="iconbtn plain" data-act="notes" aria-label="Notifications" id="bellBtn"></button>
     <button class="iconbtn plain hide-sm" data-act="keys" aria-label="Keyboard shortcuts"><svg class="i" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></button>
@@ -662,6 +716,8 @@ textarea.ititle:hover{background:var(--surface)} textarea.ititle:focus{outline:0
 </div>
 <div id="sheetRoot"></div>
 <div id="modalRoot"></div>
+<div id="palRoot"></div>
+<div id="bulkRoot"></div>
 <div id="lockRoot"></div>
 <div id="toastRoot"></div>
 <script>
@@ -784,11 +840,12 @@ function valTxt(f, v, i){
   if (f === 'labels') return v.join(', '); if (f === 'estimate') return hrs(v);
   return String(v).slice(0, 80);
 }
-const FIELD = {status:'Status', assignee:'Assignee', priority:'Priority', type:'Issue type', due:'Due date', start:'Start date', sprint:'Sprint', title:'Summary', desc:'Description', points:'Story points', labels:'Labels', flag:'Flag', parent:'Parent', estimate:'Original estimate', created:'Created'};
+const FIELD = {repeat:'Repeat', status:'Status', assignee:'Assignee', priority:'Priority', type:'Issue type', due:'Due date', start:'Start date', sprint:'Sprint', title:'Summary', desc:'Description', points:'Story points', labels:'Labels', flag:'Flag', parent:'Parent', estimate:'Original estimate', created:'Created'};
 function updateIssue(i, patch){
   const n = {...i, ...patch, updatedAt: nowISO()};
   if (patch.status !== undefined){ const wasDone = isDone(i); const c = colsOf(proj(i.project)).find(x => x.id === patch.status); if (c?.cat === 'done' && !wasDone) n.resolvedAt = nowISO(); if (c && c.cat !== 'done') n.resolvedAt = null; }
   put('issues', n);
+  if (n.repeat && patch.status !== undefined && !isDone(i) && isDone(n)) setTimeout(() => spawnRepeat(n), 0);
   for (const f of Object.keys(patch)) if (FIELD[f] && JSON.stringify(i[f] ?? null) !== JSON.stringify(patch[f] ?? null))
     put('history', {id: uid(), issue: i.id, at: nowISO(), by: CU?.id, field: f, from: i[f] ?? null, to: patch[f] ?? null});
   return n;
@@ -846,11 +903,12 @@ let sheet = null, modal = null, armed = null;
 function go(v, pid, pv){ R = {v, pid: pid || null, pv: pv || (pid ? (proj(pid)?.type === 'kanban' ? 'board' : 'board') : null)}; if (pid){ P.recent = [pid, ...P.recent.filter(x => x !== pid)].slice(0, 6); savePrefs(); } document.body.classList.remove('nav-open'); setHash(); scrollTo(0, 0); }
 function setHash(){
   let h = R.v === 'p' ? `p-${proj(R.pid)?.key || ''}-${R.pv}` : R.v;
+  if (P.last !== h){ P.last = h; savePrefs(); }
   if (sheet?.k === 'issue'){ const i = issue(sheet.id); if (i) h = 'issue-' + i.key; }
   try{ if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h); }catch(e){ try{ location.hash = h; }catch(x){} }
 }
 function readHash(){
-  const h = (location.hash || '').slice(1); if (!h) return;
+  const h = (location.hash || '').slice(1) || (P.last && !String(P.last).startsWith('issue-') ? P.last : ''); if (!h) return;
   let m = /^p-([A-Z0-9]+)-(board|backlog|list|timeline|reports|settings)$/.exec(h);
   if (m){ const p = projByKey(m[1]); if (p) R = {v: 'p', pid: p.id, pv: m[2]}; return; }
   m = /^issue-([A-Z0-9]+-\d+)$/.exec(h); if (m){ const i = issueByKey(m[1]); if (i){ R = {v: 'p', pid: i.project, pv: 'board'}; openIssue(i.id); } return; }
@@ -864,7 +922,8 @@ const status = (cls, text) => `<span class="status ${cls}"><i></i>${text}</span>
 const stat = (ic, color, num, label, sub, attrs = '') => `<${attrs ? 'button' : 'div'} class="stat" ${attrs}><span class="stat-ic ${color}">${I(ic, 24)}</span><span><span class="stat-num num">${num}</span><span class="stat-lbl">${label}</span>${sub ? `<span class="stat-sub ${sub.bad ? 'bad' : ''}">${sub.t || sub}</span>` : ''}</span></${attrs ? 'button' : 'div'}>`;
 const pageHd = (crumbs, title, sub, actions = '') => `<div class="crumb">${crumbs.map((c, k) => (k ? `<span>/</span>` : '') + c).join('')}</div><div class="page-hd"><div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${actions ? `<div class="row">${actions}</div>` : ''}</div>`;
 const TS = {}; const ts = id => TS[id] = TS[id] || {q: '', sk: null, sd: 1, page: 1, per: 25};
-function dataTable({id, title, cols, rows, search, ph, tools = '', rowAttrs, empty, noHead}){
+function dataTable({id, title, cols, rows, search, ph, tools = '', rowAttrs, empty, noHead, select}){
+  if (select && canWrite()) cols = [{k: '_sel', label: '', cls: 'selc', th: `<input type="checkbox" class="selbox" data-act="sel-all" aria-label="select all">`, cell: r => `<input type="checkbox" class="selbox" data-act="sel" data-id="${r.id}" ${selIds.has(r.id) ? 'checked' : ''} aria-label="select">`}, ...cols];
   const s = ts(id); const q = s.q.trim().toLowerCase();
   let list = q && search ? rows.filter(r => search(r).toLowerCase().includes(q)) : rows.slice();
   const col = cols.find(c => c.k === s.sk);
@@ -875,8 +934,8 @@ function dataTable({id, title, cols, rows, search, ph, tools = '', rowAttrs, emp
   return `<section class="card">
     ${noHead ? '' : `<div class="card-hd"><h2>${title}</h2><span class="count">${list.length} results</span><span class="sp"></span>${tools}
       ${search ? `<label class="searchbox">${I('search', 16)}<input data-tsearch="${id}" value="${esc(s.q)}" placeholder="${esc(ph || 'Search…')}" aria-label="search"></label>` : ''}</div>`}
-    <div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(c => `<th class="${c.cls || ''}">${c.sort ? `<button class="sortbtn ${s.sk === c.k ? 'on' : ''}" data-act="tsort" data-t="${id}" data-k="${c.k}">${c.label} ${I(s.sk === c.k ? (s.sd > 0 ? 'up' : 'down') : 'sort', 13)}</button>` : c.label}</th>`).join('')}</tr></thead>
-    <tbody>${slice.map(r => `<tr ${rowAttrs ? rowAttrs(r) : ''}>${cols.map((c, k) => `<td class="${c.cls || ''} ${k === 0 ? 'lead' : ''} ${c.act ? 'act-cell' : ''}" data-label="${esc(c.label)}"><div class="cv">${c.cell(r)}</div></td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}" class="lead"><div class="empty">${empty || 'Nothing here yet'}</div></td></tr>`}</tbody></table></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(c => `<th class="${c.cls || ''}">${c.th ? c.th : c.sort ? `<button class="sortbtn ${s.sk === c.k ? 'on' : ''}" data-act="tsort" data-t="${id}" data-k="${c.k}">${c.label} ${I(s.sk === c.k ? (s.sd > 0 ? 'up' : 'down') : 'sort', 13)}</button>` : c.label}</th>`).join('')}</tr></thead>
+    <tbody>${slice.map(r => `<tr ${rowAttrs ? rowAttrs(r) : ''} ${select && selIds.has(r.id) ? 'data-sel="1"' : ''}>${cols.map((c, k) => `<td class="${c.cls || ''} ${k === 0 ? 'lead' : ''} ${c.act ? 'act-cell' : ''}" data-label="${esc(c.label)}"><div class="cv">${c.cell(r)}</div></td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}" class="lead"><div class="empty">${empty || 'Nothing here yet'}</div></td></tr>`}</tbody></table></div>
     ${list.length > s.per || s.page > 1 || list.length > 25 ? `<div class="card-ft"><span>Rows per page</span><select data-tper="${id}" aria-label="rows per page">${[10, 25, 50, 100].map(n => `<option ${s.per === n ? 'selected' : ''}>${n}</option>`).join('')}</select>
       <div class="pager"><button data-act="tpage" data-t="${id}" data-p="${s.page - 1}" ${s.page <= 1 ? 'disabled' : ''} aria-label="previous">${I('chev-l', 16)}</button>${pg.map(p => p === '…' ? `<button disabled>…</button>` : `<button class="${p === s.page ? 'on' : ''}" data-act="tpage" data-t="${id}" data-p="${p}">${p}</button>`).join('')}<button data-act="tpage" data-t="${id}" data-p="${s.page + 1}" ${s.page >= pages ? 'disabled' : ''} aria-label="next">${I('chev-r', 16)}</button></div></div>` : ''}
   </section>`;
@@ -969,6 +1028,7 @@ V.work = () => {
   return `${pageHd(['Your work'], `${greet}, ${esc(CU.name.split(' ')[0])}`, `${new Date().toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'})} · ${esc(S.ws.name || 'Workspace')}`, canWrite() ? `<button class="btn pri" data-act="create">${I('plus', 16)} Create issue</button>` : '')}
   ${S.ws.demo ? `<div class="note">${I('alert', 16)}<span>This workspace holds sample data. An admin can clear it from <b>People → Workspace settings</b>.</span></div>` : ''}
   <div class="stats">${stat('target', 'blue', mine.length, 'Assigned to me', '', `data-act="wtab" data-v="assigned"`)}${stat('alert', 'red', mine.filter(overdue).length, 'Overdue', '', `data-act="goq" data-q="assignee:me due:overdue"`)}${stat('clock', 'amber', mine.filter(i => catOf(i) === 'progress').length, 'In progress', '', `data-act="goq" data-q="assignee:me status:progress"`)}${stat('ok', 'green', doneWk, 'Done this week', '', `data-act="goq" data-q="assignee:me status:done resolved:7d"`)}</div>
+  ${standupCard()}
   ${recentP.length ? `<div><h3 class="dr-sec" style="margin-bottom:10px">Recent projects</h3><div class="pgrid">${recentP.map(projCard).join('')}</div></div>` : ''}
   <div class="grid2">
     <section class="card"><div class="card-hd"><div class="tabs">${tabs.map(([k, l, n]) => `<button class="${workTab === k ? 'on' : ''}" data-act="wtab" data-v="${k}">${l} <span class="bcount">${n}</span></button>`).join('')}</div></div>
@@ -1009,7 +1069,7 @@ V.filters = () => {
     ${saved.length ? `<div class="ql"><span class="muted" style="font-size:12.5px">Saved:</span>${saved.map(f => `<span class="chip lbl" style="text-transform:none;font-size:12.5px"><button class="chip-x" style="font-size:12.5px;font-weight:600" data-act="goq" data-q="${esc(f.q)}">${esc(f.name)}</button>${f.owner === CU.id ? `<button class="chip-x" data-act="filter-del" data-id="${f.id}" aria-label="delete">×</button>` : ''}</span>`).join('')}</div>` : ''}
     <div class="qhelp">Fields: <code>project:WEB</code> <code>type:bug</code> <code>status:open|todo|progress|done</code> <code>assignee:me|none|name</code> <code>reporter:me</code> <code>priority:high</code> <code>label:ui</code> <code>sprint:active|none</code> <code>epic:WEB-1</code> <code>due:overdue|today|week</code> <code>created:7d</code> <code>resolved:7d</code> <code>flagged:true</code>. Put <code>!</code> before <code>:</code> to exclude (<code>status!:done</code>). Plain words search the summary.</div>
   </div></section>
-  ${dataTable({id: 'fres', title: 'Results', cols: issueCols({project: true}), rows: res, rowAttrs: issueRowAttrs, empty: 'No issues match this search'})}`;
+  ${dataTable({id: 'fres', title: 'Results', cols: issueCols({project: true}), rows: res, rowAttrs: issueRowAttrs, select: true, empty: 'No issues match this search'})}`;
 };
 
 V.dashboard = () => {
@@ -1071,7 +1131,7 @@ V.p_board = p => {
   const pts = sum(base, i => +i.points || 0), dpts = sum(base.filter(isDone), i => +i.points || 0);
   const sortI = arr => arr.sort((a, b) => PRI.findIndex(x => x[0] === a.priority) - PRI.findIndex(x => x[0] === b.priority) || (a.order || 0) - (b.order || 0));
   const colsHTML = items => `<div class="board" style="grid-template-columns:repeat(${cols.length},minmax(250px,1fr))">${cols.map(c => { const its = sortI(items.filter(i => i.status === c.id)); return `<section class="bcol" data-drop="${c.id}">
-      <div class="bcol-hd"><span class="dot ${c.cat === 'done' ? 'good' : c.cat === 'progress' ? 'info' : ''}"></span>${esc(c.name)}<span class="bcount">${its.length}</span>${c.cat === 'done' ? `<span class="sp"></span>${I('check', 15)}` : ''}</div>
+      <div class="bcol-hd ${c.wip && its.length > c.wip ? 'wip-over' : ''}"><span class="dot ${c.cat === 'done' ? 'good' : c.cat === 'progress' ? 'info' : ''}"></span>${esc(c.name)}<span class="bcount" title="${c.wip ? 'Work-in-progress limit ' + c.wip : ''}">${its.length}${c.wip ? ' / ' + c.wip : ''}</span>${c.cat === 'done' ? `<span class="sp"></span>${I('check', 15)}` : ''}</div>
       <div class="bcol-bd">${its.map(card).join('') || `<div class="bempty">Drop issues here</div>`}</div>
       ${canWrite() && c.cat !== 'done' ? `<button class="badd" data-act="create" data-pid="${p.id}" data-status="${c.id}" ${sp ? `data-sprint="${sp.id}"` : ''}>${I('plus', 15)} Create issue</button>` : ''}</section>`; }).join('')}</div>`;
   let body;
@@ -1093,7 +1153,7 @@ V.p_backlog = p => {
   const back = flt(projIssues(p.id).filter(i => !i.sprint && !isDone(i)));
   const sel = i => canWrite() ? `<select class="sel sm" data-imove="${i.id}" aria-label="move to sprint"><option value="">Backlog</option>${sps.map(g => `<option value="${g.id}" ${i.sprint === g.id ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select>` : '';
   const rows = list => list.length ? list.sort((a, b) => (a.order || 0) - (b.order || 0)).map(i => `<div class="brow">${issueLine(i)}${sel(i)}</div>`).join('') : `<div class="empty" style="padding:18px">No issues</div>`;
-  const ic = sid => canWrite() ? `<form class="inline-create" data-icf="${sid || ''}">${I('plus', 16)}<select name="type" aria-label="type">${TYPES.filter(t => !['epic','subtask'].includes(t[0])).map(([k, l]) => `<option value="${k}" ${k === 'task' ? 'selected' : ''}>${l}</option>`).join('')}</select><input name="title" placeholder="What needs to be done? Press Enter to create" autocomplete="off" aria-label="new issue"></form>` : '';
+  const ic = sid => canWrite() ? `<form class="inline-create" data-icf="${sid || ''}">${I('plus', 16)}<select name="type" aria-label="type">${TYPES.filter(t => !['epic','subtask'].includes(t[0])).map(([k, l]) => `<option value="${k}" ${k === 'task' ? 'selected' : ''}>${l}</option>`).join('')}</select><input name="title" placeholder="What needs to be done?  Try: Fix login @rahul !high #ui due:fri ~3" autocomplete="off" aria-label="new issue"></form>` : '';
   return `${projHd(p, 'Backlog', 'Plan sprints and prioritise the work', `${canWrite() ? `<button class="btn" data-act="sp-new">${I('plus', 16)} Create sprint</button>` : ''}`)}
   ${boardFilterBar(p)}
   ${epics.length ? `<div class="epic-filter"><span class="muted" style="font-size:12.5px;align-self:center">Epics:</span>${epics.map(e => `<button class="${epicSel === e.id ? 'on' : ''}" data-act="epic-sel" data-id="${e.id}">${tyIc('epic', 14)}${esc(e.title)}</button>`).join('')}</div>` : ''}
@@ -1110,7 +1170,7 @@ V.p_list = p => {
   if (listTab === 'open') rows = rows.filter(i => !isDone(i)); if (listTab === 'done') rows = rows.filter(isDone); if (listTab === 'mine') rows = rows.filter(i => i.assignee === CU.id); if (listTab === 'epics') rows = rows.filter(i => i.type === 'epic');
   const tab = (k, l) => `<button class="${listTab === k ? 'on' : ''}" data-act="ltab" data-v="${k}">${l}</button>`;
   return `${projHd(p, 'List', 'Every issue in this project', canWrite() ? `<button class="btn pri" data-act="create" data-pid="${p.id}">${I('plus', 16)} Create issue</button>` : '')}
-  ${dataTable({id: 'list-' + p.id, title: 'Issues', cols: issueCols(), rows, search: i => `${i.key} ${i.title} ${(i.labels || []).join(' ')} ${member(i.assignee)?.name || ''}`, ph: 'Search issues', rowAttrs: issueRowAttrs,
+  ${dataTable({id: 'list-' + p.id, title: 'Issues', cols: issueCols(), rows, search: i => `${i.key} ${i.title} ${(i.labels || []).join(' ')} ${member(i.assignee)?.name || ''}`, ph: 'Search issues', rowAttrs: issueRowAttrs, select: true,
     tools: `<div class="tabs">${tab('all', 'All')}${tab('open', 'Open')}${tab('mine', 'Mine')}${tab('epics', 'Epics')}${tab('done', 'Done')}</div>`})}`;
 };
 
@@ -1166,7 +1226,7 @@ V.p_settings = p => {
     ${isAdmin() ? `<button class="btn pri" type="submit">Save details</button>` : ''}</form></div></section>
   <section class="card"><div class="card-hd"><h2>Board columns</h2><span class="muted" style="font-size:12.5px">Workflow statuses</span></div><div class="card-bd">
     ${cols.map((c, k) => `<div class="colrow"><span class="grip muted">${k + 1}</span><input data-colname="${c.id}" value="${esc(c.name)}" ${isAdmin() ? '' : 'disabled'} aria-label="column name"><select data-colcat="${c.id}" ${isAdmin() ? '' : 'disabled'} aria-label="category"><option value="todo" ${c.cat === 'todo' ? 'selected' : ''}>To do</option><option value="progress" ${c.cat === 'progress' ? 'selected' : ''}>In progress</option><option value="done" ${c.cat === 'done' ? 'selected' : ''}>Done</option></select>
-      <span class="cnt2 muted" style="font-size:12px">${cnt(c.id)}</span>${isAdmin() ? `<span class="row" style="gap:2px;flex-wrap:nowrap"><button class="x sm" data-act="col-up" data-k="${k}" ${k ? '' : 'disabled'} aria-label="move up">${I('arrowup', 13)}</button><button class="x sm" data-act="col-down" data-k="${k}" ${k < cols.length - 1 ? '' : 'disabled'} aria-label="move down">${I('arrowdown', 13)}</button></span><button class="x sm" data-act="col-del" data-k="${k}" ${cnt(c.id) || cols.length <= 2 ? 'disabled title="Move its issues first"' : ''} aria-label="delete">${I('trash', 13)}</button>` : ''}</div>`).join('')}
+      <input type="number" min="0" class="wipin" data-colwip="${c.id}" value="${c.wip || ''}" placeholder="WIP" title="Work-in-progress limit" ${isAdmin() ? '' : 'disabled'}><span class="cnt2 muted" style="font-size:12px">${cnt(c.id)}</span>${isAdmin() ? `<span class="row" style="gap:2px;flex-wrap:nowrap"><button class="x sm" data-act="col-up" data-k="${k}" ${k ? '' : 'disabled'} aria-label="move up">${I('arrowup', 13)}</button><button class="x sm" data-act="col-down" data-k="${k}" ${k < cols.length - 1 ? '' : 'disabled'} aria-label="move down">${I('arrowdown', 13)}</button></span><button class="x sm" data-act="col-del" data-k="${k}" ${cnt(c.id) || cols.length <= 2 ? 'disabled title="Move its issues first"' : ''} aria-label="delete">${I('trash', 13)}</button>` : ''}</div>`).join('')}
     ${isAdmin() ? `<form class="ck-add" id="colF" style="margin-top:12px"><input id="col_new" placeholder="New column name, e.g. Waiting for customer" autocomplete="off"><button class="btn sm" type="submit">${I('plus', 14)} Add</button></form>` : ''}</div></section></div>
   ${isAdmin() ? `<section class="card"><div class="card-hd"><h2>Danger zone</h2></div><div class="card-bd row"><span class="muted" style="flex:1;min-width:200px">Delete this project and all ${projIssues(p.id).length} of its issues. This cannot be undone.</span><button class="btn ${armed === 'del-proj' ? 'armed' : 'bad'}" data-act="proj-del" data-id="${p.id}">${I('trash', 16)} ${armed === 'del-proj' ? 'Press again to delete' : 'Delete project'}</button></div></section>` : ''}`;
 };
@@ -1227,10 +1287,12 @@ SH.issue = () => {
         ${ed ? `<select class="sel stsel cat-${catOf(i)}" data-if="status" aria-label="status">${colsOf(p).map(c => `<option value="${c.id}" ${i.status === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>` : lz(i)}
         ${ed && i.assignee !== CU.id ? `<button class="btn sm" data-act="i-me">${I('users', 14)} Assign to me</button>` : ''}
         ${ed ? `<button class="btn sm ${i.flag ? 'armed' : ''}" data-act="i-flag">${I('flag', 14)} ${i.flag ? 'Remove flag' : 'Add flag'}</button>` : ''}
+        ${ed ? (P.timer?.id === i.id ? `<button class="btn sm timer-on" data-act="timer-stop">${I('clock', 14)} Stop <span class="num" id="drTimer">${fmtClock(Date.now() - P.timer.start)}</span></button>` : `<button class="btn sm" data-act="timer-start">${I('clock', 14)} Start timer</button>`) : ''}
+        ${i.repeat ? `<span class="chip">${I('refresh', 11)}${(REPEAT.find(r => r[0] === i.repeat) || ['', i.repeat])[1]}</span>` : ''}
       </div>
       <section class="isec"><div class="row"><h3 class="dr-sec">Description</h3><span class="sp"></span>${ed && !sheet.editDesc ? `<button class="btn sm ghost" data-act="i-desc-edit">${I('edit', 14)} Edit</button>` : ''}</div>
-        ${sheet.editDesc ? `<form class="form" id="descF"><textarea id="i_desc" rows="7" style="min-height:150px">${esc(i.desc || '')}</textarea><div class="row"><button class="btn pri sm" type="submit">Save</button><button class="btn sm" type="button" data-act="i-desc-cancel">Cancel</button></div></form>`
-          : `<div class="idesc" ${ed ? 'data-act="i-desc-edit" style="cursor:text"' : ''}>${i.desc ? esc(i.desc) : `<span class="muted">${ed ? 'Add a description…' : 'No description'}</span>`}</div>`}</section>
+        ${sheet.editDesc ? `<form class="form" id="descF"><textarea id="i_desc" rows="7" style="min-height:150px">${esc(i.desc || '')}</textarea>${MD_HINT}<div class="row"><button class="btn pri sm" type="submit">Save</button><button class="btn sm" type="button" data-act="i-desc-cancel">Cancel</button></div></form>`
+          : `<div class="idesc md" ${ed ? 'data-act="i-desc-edit" style="cursor:text"' : ''}>${i.desc ? md(i.desc, ed) : `<span class="muted">${ed ? 'Add a description…' : 'No description'}</span>`}</div>`}</section>
       ${i.type !== 'subtask' ? `<section class="isec"><div class="row"><h3 class="dr-sec">${i.type === 'epic' ? 'Issues in this epic' : 'Sub-tasks'}</h3>${kids.length ? `<span class="muted" style="font-size:12.5px">${kd} of ${kids.length} done</span>` : ''}</div>
         ${kids.length ? `<div class="prog"><b style="width:${kd / kids.length * 100}%"></b></div><div class="list">${kids.map(k => issueLine(k)).join('')}</div>` : ''}
         ${ed ? `<form class="ck-add" id="childF"><input id="child_t" placeholder="${i.type === 'epic' ? 'Add an issue to this epic…' : 'Add a sub-task…'}" autocomplete="off"><button class="btn sm" type="submit">${I('plus', 14)} Add</button></form>` : ''}</section>` : ''}
@@ -1240,9 +1302,9 @@ SH.issue = () => {
         ${(i.weblinks || []).length ? `<div class="list">${i.weblinks.map((w, k) => `<div class="linkrow"><span class="lt">web link</span>${I('link', 14)}<a href="${esc(w.url)}" target="_blank" rel="noopener" style="font-weight:600">${esc(w.title || w.url)}</a><span class="sp"></span>${ed ? `<button class="x sm" data-act="wl-del" data-k="${k}" aria-label="remove">${I('x', 13)}</button>` : ''}</div>`).join('')}</div>` : ''}
         ${ed ? `<form class="ck-add" id="wlF"><input id="wl_url" type="url" placeholder="https://… (design, document, PR)" autocomplete="off"><input id="wl_title" placeholder="Title" autocomplete="off" style="max-width:160px"><button class="btn sm" type="submit">${I('plus', 14)} Web link</button></form>` : ''}</section>
       <section class="isec"><div class="tabs">${[['comments', `Comments (${cm.length})`], ['history', 'History'], ['work', `Work log (${(i.worklog || []).length})`]].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-act="i-tab" data-v="${k}">${l}</button>`).join('')}</div>
-        ${tab === 'comments' ? `${canWrite() || CU.role === 'viewer' ? `<form class="cform" id="cmtF">${avatar(CU, 32)}<div style="flex:1;min-width:0"><textarea id="c_text" rows="3" placeholder="Add a comment… tap a name to @mention">${esc(sheet.editC ? (S.comments.find(c => c.id === sheet.editC)?.text || '') : '')}</textarea>
+        ${tab === 'comments' ? `${canWrite() || CU.role === 'viewer' ? `<form class="cform" id="cmtF" style="position:relative">${avatar(CU, 32)}<div style="flex:1;min-width:0"><textarea id="c_text" rows="3" placeholder="Add a comment… type @ to mention someone · Ctrl+Enter to send">${esc(sheet.editC ? (S.comments.find(c => c.id === sheet.editC)?.text || '') : '')}</textarea><div class="mbox" id="mbox" hidden></div>
           <div class="row" style="gap:6px;margin-top:6px"><span class="muted" style="font-size:12px">@</span>${activeMembers().filter(m => m.id !== CU.id).map(m => `<button type="button" class="mchip" data-act="c-mention" data-v="${esc(m.name)}">${avatar(m, 18)}${esc(m.name.split(' ')[0])}</button>`).join('')}<span class="sp"></span>${sheet.editC ? `<button type="button" class="btn sm" data-act="c-cancel">Cancel</button>` : ''}<button class="btn pri sm" type="submit">${sheet.editC ? 'Save' : 'Comment'}</button></div></div></form>` : ''}
-          <div class="clist">${cm.slice().reverse().map(c => { const m = member(c.by); return `<div class="cmt">${avatar(m, 32)}<div style="flex:1;min-width:0"><div class="cmt-h"><b>${esc(m?.name || 'Someone')}</b><span class="muted" title="${fmtDT(c.at)}">${ago(c.at)}${c.edited ? ' · edited' : ''}</span><span class="sp"></span>${c.by === CU.id ? `<button class="lnk" data-act="c-edit" data-id="${c.id}">Edit</button><button class="lnk ${armed === 'dc-' + c.id ? 'danger' : ''}" data-act="c-del" data-id="${c.id}">${armed === 'dc-' + c.id ? 'Sure?' : 'Delete'}</button>` : ''}</div><div class="cmt-b">${mentionHL(c.text)}</div></div></div>`; }).join('') || `<div class="muted" style="font-size:13px">No comments yet</div>`}</div>`
+          <div class="clist">${cm.slice().reverse().map(c => { const m = member(c.by); return `<div class="cmt">${avatar(m, 32)}<div style="flex:1;min-width:0"><div class="cmt-h"><b>${esc(m?.name || 'Someone')}</b><span class="muted" title="${fmtDT(c.at)}">${ago(c.at)}${c.edited ? ' · edited' : ''}</span><span class="sp"></span>${c.by === CU.id ? `<button class="lnk" data-act="c-edit" data-id="${c.id}">Edit</button><button class="lnk ${armed === 'dc-' + c.id ? 'danger' : ''}" data-act="c-del" data-id="${c.id}">${armed === 'dc-' + c.id ? 'Sure?' : 'Delete'}</button>` : ''}</div><div class="cmt-b md">${md(c.text, false)}</div></div></div>`; }).join('') || `<div class="muted" style="font-size:13px">No comments yet</div>`}</div>`
         : tab === 'history' ? `<div class="clist">${hist.map(h => { const m = member(h.by); return `<div class="cmt">${avatar(m, 28)}<div style="flex:1;min-width:0;font-size:13px"><b>${esc(m?.name || 'Someone')}</b> ${h.field === 'created' ? 'created the issue' : `changed <b>${FIELD[h.field] || h.field}</b>${h.field !== 'desc' ? `: <span class="muted">${esc(valTxt(h.field, h.from, i))}</span> → ${esc(valTxt(h.field, h.to, i))}` : ''}`}<div class="muted" style="font-size:12px">${fmtDT(h.at)}</div></div></div>`; }).join('') || '<div class="muted">No history</div>'}</div>`
         : `${ed ? `<form class="ck-add" id="wkF"><input id="wk_h" type="number" min="0.25" step="0.25" placeholder="Hours" style="max-width:100px" required><input id="wk_n" placeholder="What did you work on?" autocomplete="off"><button class="btn sm pri" type="submit">${I('clock', 14)} Log work</button></form>` : ''}
           <div class="clist">${(i.worklog || []).slice().reverse().map(w => `<div class="wl">${avatar(member(w.by), 26)}<b>${esc(member(w.by)?.name || '')}</b><span>logged <b>${hrs(w.h)}</b></span><span class="muted">${esc(w.note || '')}</span><span class="sp"></span><span class="muted" style="font-size:12px">${ago(w.at)}</span></div>`).join('') || '<div class="muted" style="font-size:13px">No work logged</div>'}</div>`}
@@ -1258,16 +1320,17 @@ SH.issue = () => {
       ${i.type !== 'epic' ? `<div class="fld"><small>Story points</small><input class="sel" type="number" min="0" max="100" data-if="points" value="${+i.points || 0}" ${ed ? '' : 'disabled'}></div>` : ''}
       ${i.type === 'epic' ? `<div class="fld"><small>Start date</small><input class="sel" type="date" data-if="start" value="${esc(i.start || '')}" ${ed ? '' : 'disabled'}></div>` : ''}
       <div class="fld"><small>Due date</small><input class="sel" type="date" data-if="due" value="${esc(i.due || '')}" ${ed ? '' : 'disabled'}>${overdue(i) ? `<span class="money-neg" style="font-size:12px">${-daysFrom(i.due)} days overdue</span>` : ''}</div>
+      ${i.type !== 'epic' ? `<div class="fld"><small>Repeat</small>${sel('repeat', REPEAT, i.repeat || '')}<span class="muted" style="font-size:11.5px">When it is done, the next one is created</span></div>` : ''}
       <div class="fld"><small>Labels</small><div class="row" style="gap:6px">${(i.labels || []).map(l => `<span class="chip lbl">${esc(l)}${ed ? `<button class="chip-x" data-act="lbl-del" data-v="${esc(l)}" aria-label="remove">×</button>` : ''}</span>`).join('') || '<span class="muted">None</span>'}</div>${ed ? `<form class="ck-add" id="lblF"><input id="lbl_t" placeholder="Add label" autocomplete="off" list="lblList"><datalist id="lblList">${[...new Set(S.issues.flatMap(x => x.labels || []))].map(l => `<option value="${esc(l)}">`).join('')}</datalist></form>` : ''}</div>
       <div class="fld"><small>Time tracking</small><div class="prog" style="height:8px"><s style="width:${est ? Math.min(100, logged / est * 100) : logged ? 100 : 0}%;background:${est && logged > est ? 'var(--danger)' : 'var(--primary)'}"></s></div><span class="muted" style="font-size:12px">${hrs(logged)} logged${est ? ` of ${hrs(est)} estimate` : ''}</span>${ed ? `<input class="sel" type="number" min="0" step="0.5" data-if="estimate" value="${est || ''}" placeholder="Estimate (hours)">` : ''}</div>
-      <div class="fld meta"><small>Created ${fmtDT(i.createdAt)}</small><small>Updated ${ago(i.updatedAt)}</small>${i.resolvedAt ? `<small>Resolved ${fmtDT(i.resolvedAt)}</small>` : ''}</div>
+      <div class="fld meta"><small>Shortcuts: <b>A</b> assign me · <b>M</b> comment · <b>E</b> edit · <b>1–${colsOf(p).length}</b> status · <b>T</b> timer · <b>J/K</b> next/prev</small><small>Created ${fmtDT(i.createdAt)}</small><small>Updated ${ago(i.updatedAt)}</small>${i.resolvedAt ? `<small>Resolved ${fmtDT(i.resolvedAt)}</small>` : ''}</div>
     </aside>
   </div>`;
 };
 
 SH.notes = () => { const ns = myNotes(), seen = getSeen();
   return drHd('Notifications', ns.some(n => n.at > seen) ? `<button class="btn sm" data-act="notes-read">Mark all read</button>` : '') + `<section class="card"><div class="attn">${ns.map(n => noteRow(n, seen)).join('') || `<div class="empty">You're all caught up</div>`}</div></section>`; };
-SH.keys = () => drHd('Keyboard shortcuts') + `<section class="card"><div class="card-bd kbd-list"><kbd>C</kbd><span>Create an issue</span><kbd>/</kbd><span>Search issues</span><kbd>G</kbd><kbd style="margin-left:-8px">then B</kbd><span style="grid-column:2">Go to board (inside a project)</span><kbd>Esc</kbd><span>Close a panel</span><kbd>?</kbd><span>Show this list</span></div></section>`;
+SH.keys = () => drHd('Keyboard shortcuts') + `<section class="card"><div class="card-bd kbd-list"><kbd>Ctrl K</kbd><span>Search, jump anywhere, or create with quick syntax</span><kbd>C</kbd><span>Create an issue</span><kbd>/</kbd><span>Search</span><kbd>Ctrl Z</kbd><span>Undo the last move or delete</span><kbd>A</kbd><span>Issue open: assign to me</span><kbd>M</kbd><span>Issue open: write a comment (Ctrl+Enter sends)</span><kbd>E</kbd><span>Issue open: edit description</span><kbd>1–9</kbd><span>Issue open: move to that column</span><kbd>F</kbd><span>Issue open: flag / unflag</span><kbd>T</kbd><span>Issue open: start / stop timer</span><kbd>J / K</kbd><span>Issue open: next / previous issue in the list</span><kbd>G</kbd><kbd style="margin-left:-8px">then B</kbd><span style="grid-column:2">Go to board (inside a project)</span><kbd>Esc</kbd><span>Close a panel</span><kbd>?</kbd><span>Show this list</span></div></section>`;
 SH.account = () => drHd('Your profile') + `<div class="dr-hero">${avatar(CU, 60)}<div><h3>${esc(CU.name)}</h3><div class="muted">${esc(CU.email || (mode === 'cloud' ? 'Signed in with your Claude account' : ''))}</div><div class="row" style="gap:6px;margin-top:8px">${status(CU.role === 'admin' ? 'violet' : 'info', ROLES[CU.role])}</div></div></div>
   ${CU.guest ? '' : `<section class="card"><div class="card-bd"><form class="form" id="profF"><div class="two"><label>Name<input id="pf_name" required value="${esc(CU.name)}"></label><label>Job title<input id="pf_title" value="${esc(CU.title || '')}"></label>${mode === 'local' ? `<label>New password<input id="pf_pw" type="password" minlength="4" autocomplete="new-password"></label>` : ''}</div><button class="btn pri" type="submit">Save</button></form></div></section>`}
   <div class="act-row"><button data-act="theme"><span class="sq blue">${I(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon', 18)}</span>${document.documentElement.dataset.theme === 'dark' ? 'Light theme' : 'Dark theme'}</button><button data-act="keys"><span class="sq gray">${I('keyboard', 18)}</span>Shortcuts</button>${FB ? `<button data-act="fb-reset-me"><span class="sq amber">${I('lock', 18)}</span>Change password</button>` : ''}${mode === 'local' || FB ? `<button data-act="logout"><span class="sq red">${I('logout', 18)}</span>Sign out</button>` : ''}</div>`;
@@ -1379,6 +1442,7 @@ function sidebarHTML(){
 }
 function render(){
   CU = currentMember();
+  const rk = R.v + '|' + R.pid + '|' + R.pv + '|' + (R.pv === 'list' ? listTab : '') + '|' + filterQ; if (rk !== lastRouteKey){ lastRouteKey = rk; selIds.clear(); }
   if (loading && !CU){ document.getElementById('sidebar').innerHTML = ''; document.getElementById('lockRoot').innerHTML = `<div class="auth"><div class="auth-form" style="grid-column:1/-1"><div class="auth-card" style="align-items:center"><span class="spin">${I('refresh', 28)}</span><b>Loading Techfos Jira…</b></div></div></div>`; return; }
   if (needAuth()){ document.getElementById('main').innerHTML = ''; document.getElementById('sidebar').innerHTML = ''; document.getElementById('sheetRoot').innerHTML = ''; document.getElementById('modalRoot').innerHTML = ''; renderAuth(); return; }
   if (document.querySelector('#lockRoot .auth')) document.getElementById('lockRoot').innerHTML = '';
@@ -1394,7 +1458,7 @@ function render(){
   else main.innerHTML = (V[R.v] || V.work)();
   if (keepId){ const f = document.querySelector(keepId); if (f){ f.focus(); try{ f.setSelectionRange(pos, pos); }catch(e){} } }
   if (R.pv === 'timeline'){ const sc = document.getElementById('tlScroll'), t = sc?.querySelector('.tl-today'); if (sc && t && !sc.dataset.done){ sc.scrollLeft = Math.max(0, t.offsetLeft - sc.clientWidth / 3); } }
-  renderSheet(); renderModal();
+  renderSheet(); renderModal(); restoreDrafts(); renderBulk(); renderTimer(); if (pal) renderPal();
 }
 function renderSheet(){
   const root = document.getElementById('sheetRoot');
@@ -1459,14 +1523,14 @@ document.addEventListener('click', e => {
     case 'tsort': { const s = ts(el.dataset.t); if (s.sk === el.dataset.k) s.sd = -s.sd; else { s.sk = el.dataset.k; s.sd = 1; } break; }
     case 'tpage': ts(el.dataset.t).page = +el.dataset.p; break;
     case 'i-tab': sheet.tab = el.dataset.v; break;
-    case 'i-desc-edit': if (!canWrite()) return; sheet.editDesc = true; renderSheet(); setTimeout(() => document.getElementById('i_desc')?.focus(), 20); return;
-    case 'i-desc-cancel': sheet.editDesc = false; break;
+    case 'i-desc-edit': if (!canWrite() || e.target.closest('a,.ilink,input')) return; sheet.editDesc = true; renderSheet(); setTimeout(() => document.getElementById('i_desc')?.focus(), 20); return;
+    case 'i-desc-cancel': sheet.editDesc = false; sheet.draftShown = false; setDraft('d', ''); break;
     case 'i-me': updateIssue(issue(sheet.id), {assignee: CU.id}); break;
     case 'i-flag': { const i = issue(sheet.id); updateIssue(i, {flag: !i.flag}); break; }
     case 'i-watch': { const i = issue(sheet.id), w = new Set(i.watchers || []); w.has(CU.id) ? w.delete(CU.id) : w.add(CU.id); put('issues', {...i, watchers: [...w]}); toast(w.has(CU.id) ? 'You are watching this issue' : 'Stopped watching'); break; }
     case 'i-copy': { const i = issue(sheet.id), txt = `${i.key} ${i.title}`; try{ navigator.clipboard.writeText(location.href.split('#')[0] + '#issue-' + i.key).then(() => toast('Link copied'), () => toast(txt)); }catch(x){ toast(txt); } return; }
     case 'i-clone': { const i = issue(sheet.id), n = createIssue({...i, title: 'CLONE — ' + i.title, project: i.project}); n.labels = i.labels; openIssue(n.id); setHash(); toast(`${n.key} created`); break; }
-    case 'i-del': if (wasArmed === 'del-issue'){ const i = issue(sheet.id); deleteIssue(i); sheet = null; armed = null; setHash(); toast(`${i.key} deleted`); } else armed = 'del-issue'; break;
+    case 'i-del': if (wasArmed === 'del-issue'){ const i = issue(sheet.id); sheet = null; armed = null; setHash(); deleteWithUndo(i); } else armed = 'del-issue'; break;
     case 'link-del': { const i = issue(sheet.id), l = i.links[+el.dataset.k], o = issue(l?.id); put('issues', {...i, links: i.links.filter((x, k) => k !== +el.dataset.k), updatedAt: nowISO()}); if (o) put('issues', {...o, links: (o.links || []).filter(x => x.id !== i.id)}); break; }
     case 'wl-del': { const i = issue(sheet.id); put('issues', {...i, weblinks: i.weblinks.filter((x, k) => k !== +el.dataset.k)}); break; }
     case 'lbl-del': { const i = issue(sheet.id); updateIssue(i, {labels: (i.labels || []).filter(l => l !== el.dataset.v)}); break; }
@@ -1503,7 +1567,7 @@ document.addEventListener('click', e => {
   render();
 });
 document.addEventListener('keydown', e => {
-  const typing = /input|textarea|select/i.test(e.target.tagName) || e.target.isContentEditable;
+  const typing = isTyping(e.target);
   if (e.key === 'Escape'){ if (modal){ modal = null; render(); } else if (sheet){ sheet = null; setHash(); render(); } return; }
   if (e.key === 'Enter' && e.target.classList?.contains('pcard')){ e.target.click(); return; }
   if (typing || e.metaKey || e.ctrlKey || e.altKey || needAuth()) return;
@@ -1524,7 +1588,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const t = e.target, f = t.dataset?.if;
   if (f && sheet?.k === 'issue'){ const i = issue(sheet.id); if (!i) return; let v = t.value;
-    if (f === 'points' || f === 'estimate') v = Math.max(0, +v || 0); if (['assignee','sprint','due','start','parent'].includes(f)) v = v || null; if (f === 'title'){ v = v.replace(/\s+/g, ' ').trim(); if (!v) return; }
+    if (f === 'points' || f === 'estimate') v = Math.max(0, +v || 0); if (['assignee','sprint','due','start','parent','repeat'].includes(f)) v = v || null; if (f === 'title'){ v = v.replace(/\s+/g, ' ').trim(); if (!v) return; }
     if (i[f] !== v){ updateIssue(i, {[f]: v}); if (f === 'assignee' && v && v !== CU.id) toast(`Assigned to ${member(v)?.name}`); render(); } return; }
   const tid = t.dataset?.tper; if (tid){ ts(tid).per = +t.value; ts(tid).page = 1; render(); return; }
   const mv = t.dataset?.imove; if (mv){ updateIssue(issue(mv), {sprint: t.value || null}); render(); return; }
@@ -1539,7 +1603,7 @@ const formHandler = e => {
   if (fbForm(e.target)) return;
   const f = e.target.id, v = id => document.getElementById(id)?.value?.trim() ?? '';
   const icf = e.target.dataset?.icf;
-  if (icf !== undefined){ const title = e.target.title.value.trim(); if (!title) return; const i = createIssue({project: R.pid, title, type: e.target.type.value, sprint: icf || null}); e.target.title.value = ''; toast(`${i.key} created`); render(); setTimeout(() => document.querySelector(`[data-icf="${icf}"] input`)?.focus(), 10); return; }
+  if (icf !== undefined){ const title = e.target.title.value.trim(); if (!title) return; const i = createQuick(title, R.pid, {type: e.target.type.value, sprint: icf || null}); if (!i) return; e.target.title.value = ''; toast(`${i.key} created`); render(); setTimeout(() => document.querySelector(`[data-icf="${icf}"] input`)?.focus(), 10); return; }
   if (f === 'qF'){ filterQ = v('q_in'); ts('fres').page = 1; render(); return; }
   if (f === 'tbF'){ const q = v('tb_q'); const hit = issueByKey(q.toUpperCase()); if (hit){ openIssue(hit.id); setHash(); render(); return; } filterQ = q; R = {v: 'filters'}; setHash(); render(); return; }
   if (f === 'createF'){ const title = v('cr_title'); if (!title) return;
@@ -1553,7 +1617,7 @@ const formHandler = e => {
     modal = null; go('p', p.id, p.type === 'scrum' ? 'backlog' : 'board'); toast(`${p.name} created`); render(); return; }
   if (f === 'projF'){ const p = proj(R.pid); put('projects', {...p, name: v('pr_name') || p.name, desc: v('pr_desc'), lead: v('pr_lead'), type: v('pr_type')}); toast('Project saved'); render(); return; }
   if (f === 'colF'){ const name = v('col_new'); if (!name) return; const p = proj(R.pid), cols = colsOf(p), doneAt = cols.findIndex(c => c.cat === 'done'); const nc = {id: 'c' + uid().slice(-5), name, cat: 'progress'}; const arr = cols.slice(); arr.splice(doneAt < 0 ? arr.length : doneAt, 0, nc); put('projects', {...p, columns: arr}); render(); return; }
-  if (f === 'descF'){ updateIssue(issue(sheet.id), {desc: document.getElementById('i_desc').value}); sheet.editDesc = false; render(); return; }
+  if (f === 'descF'){ updateIssue(issue(sheet.id), {desc: document.getElementById('i_desc').value}); sheet.editDesc = false; sheet.draftShown = false; setDraft('d', ''); render(); return; }
   if (f === 'childF'){ const t = v('child_t'); if (!t) return; const par = issue(sheet.id); const c = createIssue({project: par.project, title: t, type: par.type === 'epic' ? 'task' : 'subtask', parent: par.id, sprint: par.type === 'epic' ? null : par.sprint, assignee: par.type === 'epic' ? null : par.assignee}); toast(`${c.key} created`); render(); setTimeout(() => document.getElementById('child_t')?.focus(), 10); return; }
   if (f === 'linkF'){ const o = issueByKey(v('ln_key').toUpperCase()), i = issue(sheet.id), type = v('ln_type'); if (!o || o.id === i.id){ toast('No issue with that key'); return; }
     if ((i.links || []).some(l => l.id === o.id)){ toast('Already linked'); return; } put('issues', {...i, links: [...(i.links || []), {type, id: o.id}], updatedAt: nowISO()}); put('issues', {...o, links: [...(o.links || []), {type: LINK_INV[type], id: i.id}]}); render(); return; }
@@ -1563,7 +1627,7 @@ const formHandler = e => {
   if (f === 'cmtF'){ const text = document.getElementById('c_text').value.trim(); if (!text) return; const mentions = S.members.filter(m => text.includes('@' + m.name)).map(m => m.id);
     if (sheet.editC){ const c = S.comments.find(x => x.id === sheet.editC); put('comments', {...c, text, mentions, edited: true}); sheet.editC = null; }
     else { put('comments', {id: uid(), issue: sheet.id, by: CU.id, text, mentions, at: nowISO()}); const i = issue(sheet.id); if (!(i.watchers || []).includes(CU.id)) put('issues', {...i, watchers: [...(i.watchers || []), CU.id]}); }
-    document.getElementById('c_text').value = ''; render(); return; }
+    document.getElementById('c_text').value = ''; setDraft('c', ''); mboxClose(); document.activeElement?.blur?.(); render(); toast('Comment added'); return; }
   if (f === 'sprintF'){ const g = sheet.id ? sprint(sheet.id) : {id: uid(), project: R.pid, state: 'future'}; put('sprints', {...g, name: v('sp_name'), goal: v('sp_goal'), start: v('sp_start'), end: v('sp_end')}); sheet = null; toast('Sprint saved'); render(); return; }
   if (f === 'maddF'){ const email = v('ma_email').toLowerCase(); if (S.members.some(m => (m.email || '').toLowerCase() === email && m.status !== 'removed')){ toast('This email already has an account'); return; }
     const id = uid(); put('members', {id, name: v('ma_name'), email, pw: hashPw(email, v('ma_pw')), title: v('ma_title'), role: v('ma_role'), status: 'active', color: hue(id), joined: nowISO()}); sheet = null; toast('Account created — share the email and password with them'); render(); return; }
@@ -1592,7 +1656,7 @@ let dragId = null;
 document.addEventListener('dragstart', e => { const c = e.target.closest?.('[data-tid]'); if (!c) return; dragId = c.dataset.tid; e.dataTransfer.effectAllowed = 'move'; try{ e.dataTransfer.setData('text/plain', dragId); }catch(x){} c.classList.add('dragging'); });
 document.addEventListener('dragend', () => { dragId = null; document.querySelectorAll('.dragging,.over').forEach(x => x.classList.remove('dragging', 'over')); });
 document.addEventListener('dragover', e => { const z = e.target.closest?.('[data-drop]'); if (!z || !dragId) return; e.preventDefault(); document.querySelectorAll('.over').forEach(x => x !== z && x.classList.remove('over')); z.classList.add('over'); });
-document.addEventListener('drop', e => { const z = e.target.closest?.('[data-drop]'); if (!z || !dragId) return; e.preventDefault(); const i = issue(dragId); dragId = null; if (i && i.status !== z.dataset.drop) updateIssue(i, {status: z.dataset.drop}); render(); });
+document.addEventListener('drop', e => { const z = e.target.closest?.('[data-drop]'); if (!z || !dragId) return; e.preventDefault(); const i = issue(dragId); dragId = null; if (i && i.status !== z.dataset.drop){ const before = plain(i); updateIssue(i, {status: z.dataset.drop}); const c = colsOf(proj(i.project)).find(c => c.id === z.dataset.drop); undoToast(`${i.key} → ${c?.name || ''}`, () => put('issues', before)); } render(); });
 
 /* ================= SAMPLE WORKSPACE ================= */
 function seed(){
@@ -1663,6 +1727,298 @@ function seed(){
 }
 
 /* ================= BOOT ================= */
+
+const isTyping = t => !!t && (t.isContentEditable || /textarea|select/i.test(t.tagName) || (t.tagName === 'INPUT' && !['checkbox','radio','button','submit','reset','range','color','file'].includes(t.type)));
+/* ================= DAILY-USE TOOLS =================
+   Command palette, quick-add syntax, Markdown, @mention suggestions, bulk edit, undo, timer, repeating issues, stand-up, drafts. */
+
+/* ---------- quick-add syntax: "Fix login @rahul !high #ui due:fri ~3 every:week" ---------- */
+const DOW = ['sun','mon','tue','wed','thu','fri','sat'];
+function parseDue(v){
+  v = v.toLowerCase();
+  if (v === 'today') return today(); if (v === 'tomorrow' || v === 'tmr') return addDays(today(), 1);
+  let m = /^\+(\d+)([dw]?)$/.exec(v); if (m) return addDays(today(), +m[1] * (m[2] === 'w' ? 7 : 1));
+  const k = DOW.findIndex(d => v.startsWith(d)); if (k >= 0){ const cur = new Date(today() + 'T12:00:00').getDay(); return addDays(today(), ((k - cur + 7) % 7) || 7); }
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  m = /^(\d{1,2})[/.-](\d{1,2})$/.exec(v); if (m){ const y = today().slice(0, 4); const d = `${y}-${pad2(m[2])}-${pad2(m[1])}`; return d < today() ? `${+y + 1}-${pad2(m[2])}-${pad2(m[1])}` : d; }
+  return null;
+}
+const REPEAT = [['', 'Does not repeat'], ['daily', 'Every day'], ['weekdays', 'Every weekday'], ['weekly', 'Every week'], ['monthly', 'Every month']];
+function parseQuick(text){
+  const out = {labels: []}; const words = [];
+  for (const w of String(text).trim().split(/\s+/)){
+    let m;
+    if ((m = /^@(\S+)$/.exec(w))){ const q = m[1].toLowerCase(); const hit = q === 'me' ? CU : activeMembers().find(x => x.name.toLowerCase().split(' ')[0] === q) || activeMembers().find(x => x.name.toLowerCase().replace(/\s+/g, '').startsWith(q)); if (hit){ out.assignee = hit.id; continue; } }
+    if (w === '!!' || w === '!highest'){ out.priority = 'highest'; continue; }
+    if (w === '!' || w === '!high'){ out.priority = 'high'; continue; }
+    if (w === '!low'){ out.priority = 'low'; continue; } if (w === '!lowest'){ out.priority = 'lowest'; continue; } if (w === '!medium'){ out.priority = 'medium'; continue; }
+    if ((m = /^#([\p{L}\p{N}_-]+)$/u.exec(w))){ out.labels.push(m[1].toLowerCase()); continue; }
+    if ((m = /^due:(\S+)$/i.exec(w))){ const d = parseDue(m[1]); if (d){ out.due = d; continue; } }
+    if ((m = /^~(\d{1,3})$/.exec(w))){ out.points = +m[1]; continue; }
+    if (!words.length && (m = /^(bug|story|task|epic):$/i.exec(w))){ out.type = m[1].toLowerCase(); continue; }
+    if ((m = /^every:(day|daily|weekday|weekdays|week|weekly|month|monthly)$/i.exec(w))){ const r = m[1].toLowerCase(); out.repeat = r.startsWith('weekday') ? 'weekdays' : r.startsWith('day') || r === 'daily' ? 'daily' : r.startsWith('week') ? 'weekly' : 'monthly'; continue; }
+    words.push(w);
+  }
+  out.title = words.join(' ').trim();
+  return out;
+}
+const quickChips = q => [q.type ? `<span class="chip">${typeNm(q.type)}</span>` : '', q.assignee ? `<span class="chip">${esc(member(q.assignee)?.name || '')}</span>` : '', q.priority ? `<span class="chip">${priNm(q.priority)}</span>` : '', ...(q.labels || []).map(l => `<span class="chip lbl">${esc(l)}</span>`), q.due ? `<span class="chip">${I('cal', 11)}${fmtDate(q.due)}</span>` : '', q.points ? `<span class="pts">${q.points}</span>` : '', q.repeat ? `<span class="chip">${I('refresh', 11)}${q.repeat}</span>` : ''].join('');
+function createQuick(text, pid, extra = {}){
+  const q = parseQuick(text); if (!q.title) return null;
+  const p = proj(pid) || S.projects[0]; if (!p) return null;
+  const sp = activeSprint(p.id);
+  const i = createIssue({project: p.id, sprint: p.type !== 'kanban' && sp && extra.sprint === undefined ? sp.id : extra.sprint || null, ...extra, ...q, type: q.type || extra.type || 'task'});
+  if (q.repeat) put('issues', {...i, repeat: q.repeat});
+  return i;
+}
+
+/* ---------- Markdown (safe: everything is escaped first) ---------- */
+function mentionize(s){ for (const m of S.members.slice().sort((a, b) => b.name.length - a.name.length)){ const n = '@' + esc(m.name); if (s.includes(n)) s = s.split(n).join(`\u0001${m.id}\u0002`); } return s.replace(/\u0001([^\u0002]+)\u0002/g, (x, id) => `<span class="mention">@${esc(member(id)?.name || '')}</span>`); }
+function mdInline(s){
+  s = esc(s);
+  const codes = []; s = s.replace(/`([^`]+)`/g, (x, c) => { codes.push(c); return `\u0003${codes.length - 1}\u0003`; });
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g, '$1<i>$2</i>').replace(/~~([^~]+)~~/g, '<s>$1</s>');
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  s = s.replace(/(^|[\s(])([A-Z][A-Z0-9]{1,5}-\d+)\b/g, (x, pre, key) => { const it = issueByKey(key); return it ? `${pre}<button class="ilink" data-act="open-issue" data-id="${it.id}">${key}</button>` : x; });
+  s = mentionize(s);
+  return s.replace(/\u0003(\d+)\u0003/g, (x, k) => `<code>${codes[+k]}</code>`);
+}
+function md(src, tasks){
+  const lines = String(src || '').replace(/\r/g, '').split('\n'); let out = '', list = null, code = null;
+  const close = () => { if (list){ out += `</${list.split(' ')[0]}>`; list = null; } };
+  const open = t => { if (list !== t){ close(); out += `<${t}>`; list = t; } };
+  lines.forEach((ln, idx) => {
+    if (/^\s*```/.test(ln)){ if (code === null){ close(); code = []; } else { out += `<pre><code>${esc(code.join('\n'))}</code></pre>`; code = null; } return; }
+    if (code !== null){ code.push(ln); return; }
+    let m;
+    if ((m = /^\s*[-*]\s+\[( |x|X)\]\s+(.*)$/.exec(ln))){ open('ul class="md-tasks"'); const on = m[1] !== ' '; out += `<li class="${on ? 'on' : ''}"><input type="checkbox" ${on ? 'checked' : ''} ${tasks ? `data-act="md-task" data-line="${idx}"` : 'disabled'} aria-label="task">${mdInline(m[2])}</li>`; return; }
+    if ((m = /^\s*[-*]\s+(.*)$/.exec(ln))){ open('ul'); out += `<li>${mdInline(m[1])}</li>`; return; }
+    if ((m = /^\s*\d+[.)]\s+(.*)$/.exec(ln))){ open('ol'); out += `<li>${mdInline(m[1])}</li>`; return; }
+    close();
+    if ((m = /^(#{1,3})\s+(.*)$/.exec(ln))){ out += `<div class="md-h md-h${m[1].length}">${mdInline(m[2])}</div>`; return; }
+    if ((m = /^>\s?(.*)$/.exec(ln))){ out += `<blockquote>${mdInline(m[1])}</blockquote>`; return; }
+    out += ln.trim() ? `<p>${mdInline(ln)}</p>` : '<div class="md-gap"></div>';
+  });
+  if (code !== null) out += `<pre><code>${esc(code.join('\n'))}</code></pre>`;
+  close(); return out;
+}
+const MD_HINT = `<div class="md-hint">**bold** · *italic* · \`code\` · - list · - [ ] task · [link](https://…) · WEB-12 links an issue</div>`;
+
+/* ---------- drafts (unsent comments and descriptions survive a reload) ---------- */
+const draftKey = k => `techfos_jira_draft_${CU?.id}_${sheet?.id}_${k}`;
+const getDraft = k => { try{ return localStorage.getItem(draftKey(k)) || ''; }catch(e){ return ''; } };
+const setDraft = (k, v) => { try{ v ? localStorage.setItem(draftKey(k), v) : localStorage.removeItem(draftKey(k)); }catch(e){} };
+function restoreDrafts(){
+  if (sheet?.k !== 'issue') return;
+  const c = document.getElementById('c_text'); if (c && !c.value && !sheet.editC){ const d = getDraft('c'); if (d){ c.value = d; c.classList.add('drafted'); } }
+  const t = document.getElementById('i_desc'); if (t && sheet.editDesc && !sheet.draftShown){ const d = getDraft('d'); if (d && d !== t.value){ t.value = d; sheet.draftShown = true; toast('Restored your unsaved description'); } }
+}
+
+/* ---------- @mention suggestions ---------- */
+let mbox = {open: false, items: [], idx: 0, start: 0};
+function mentionScan(ta){
+  const before = ta.value.slice(0, ta.selectionStart), m = /(^|\s)@([\p{L}\p{N}.]{0,20})$/u.exec(before), box = document.getElementById('mbox');
+  if (!m || !box){ mboxClose(); return; }
+  const q = m[2].toLowerCase();
+  mbox.items = activeMembers().filter(x => x.id !== CU.id && (!q || x.name.toLowerCase().split(' ').some(p => p.startsWith(q)) || x.name.toLowerCase().startsWith(q))).slice(0, 6);
+  if (!mbox.items.length){ mboxClose(); return; }
+  mbox.open = true; mbox.start = before.length - m[2].length - 1; mbox.idx = Math.min(mbox.idx, mbox.items.length - 1);
+  box.hidden = false; box.innerHTML = mbox.items.map((x, k) => `<button type="button" class="${k === mbox.idx ? 'on' : ''}" data-act="mb-pick" data-k="${k}">${avatar(x, 22)}<span>${esc(x.name)}</span><small>${esc(x.title || '')}</small></button>`).join('');
+}
+function mboxClose(){ mbox.open = false; mbox.idx = 0; const b = document.getElementById('mbox'); if (b){ b.hidden = true; b.innerHTML = ''; } }
+function mboxPick(k){ const ta = document.getElementById('c_text'), x = mbox.items[k]; if (!ta || !x) return; const end = ta.selectionStart; ta.value = ta.value.slice(0, mbox.start) + '@' + x.name + ' ' + ta.value.slice(end); const pos = mbox.start + x.name.length + 2; ta.focus(); ta.setSelectionRange(pos, pos); setDraft('c', ta.value); mboxClose(); }
+
+/* ---------- undo ---------- */
+let undoFn = null;
+function undoToast(msg, fn){ undoFn = fn; const r = document.getElementById('toastRoot'); r.innerHTML = `<div class="toast" role="status">${esc(msg)} <button class="toast-btn" data-act="undo">Undo</button></div>`; clearTimeout(toast.t); toast.t = setTimeout(() => { r.innerHTML = ''; undoFn = null; }, 8000); }
+function doUndo(){ if (!undoFn) return; const f = undoFn; undoFn = null; f(); toast('Undone'); render(); }
+function restoreDocs(list){ for (const [c, o] of list) put(c, o); }
+function deleteWithUndo(i){
+  const gone = [], ids = new Set(); const walk = x => { ids.add(x.id); for (const k of childrenOf(x.id)) if (k.type === 'subtask') walk(k); }; walk(i);
+  for (const x of S.issues) if (ids.has(x.id) || (x.parent && ids.has(x.parent)) || (x.links || []).some(l => ids.has(l.id))) gone.push(['issues', plain(x)]);
+  for (const c of S.comments) if (ids.has(c.issue)) gone.push(['comments', plain(c)]);
+  deleteIssue(i); undoToast(`${i.key} deleted`, () => restoreDocs(gone));
+}
+
+/* ---------- bulk edit ---------- */
+let selIds = new Set(), lastRouteKey = '';
+function renderBulk(){
+  const root = document.getElementById('bulkRoot'); if (!root) return;
+  const sel = [...selIds].map(issue).filter(Boolean);
+  document.body.classList.toggle('has-bulk', !!sel.length && canWrite());
+  if (!sel.length || !canWrite()){ root.innerHTML = ''; return; }
+  const pids = [...new Set(sel.map(i => i.project))], one = pids.length === 1 ? proj(pids[0]) : null;
+  const stOpts = one ? colsOf(one).map(c => [c.id, c.name]) : [['cat:todo', 'To do'], ['cat:progress', 'In progress'], ['cat:done', 'Done']];
+  const spOpts = one ? [['', 'Backlog'], ...S.sprints.filter(s => s.project === one.id && s.state !== 'closed').map(s => [s.id, s.name])] : null;
+  const sel1 = (k, ph, opts) => `<select class="sel sm" data-bulk="${k}" aria-label="${ph}"><option value="__">${ph}</option>${opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select>`;
+  root.innerHTML = `<div class="bulkbar"><b>${sel.length} selected</b>${sel1('status', 'Status…', stOpts)}${sel1('assignee', 'Assignee…', [['', 'Unassigned'], ...activeMembers().map(m => [m.id, m.name])])}${sel1('priority', 'Priority…', PRI)}${spOpts ? sel1('sprint', 'Sprint…', spOpts) : ''}
+    <form class="ck-add" id="bulkLblF" style="max-width:160px"><input id="bulk_lbl" placeholder="+ label" autocomplete="off"></form>
+    <button class="btn sm ${armed === 'bulk-del' ? 'armed' : 'bad'}" data-act="bulk-del">${I('trash', 14)} ${armed === 'bulk-del' ? 'Press again' : 'Delete'}</button><span class="sp"></span><button class="btn sm ghost" data-act="bulk-clear">${I('x', 14)} Clear</button></div>`;
+}
+function bulkApply(fn, label){
+  const sel = [...selIds].map(issue).filter(Boolean), before = sel.map(i => ['issues', plain(i)]);
+  let n = 0; for (const i of sel){ const patch = fn(i); if (patch){ updateIssue(i, patch); n++; } }
+  undoToast(`${label} · ${n} issue${n === 1 ? '' : 's'}`, () => restoreDocs(before));
+}
+
+/* ---------- timer ---------- */
+const fmtClock = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s / 3600)}:${pad2(Math.floor(s / 60) % 60)}:${pad2(s % 60)}`; };
+function timerStart(id){ if (P.timer?.id === id) return; if (P.timer) timerStop(true); P.timer = {id, start: Date.now(), uid: CU.id}; savePrefs(); toast(`Timer started on ${issue(id)?.key}`); }
+function timerStop(silent){
+  const t = P.timer; if (!t) return; P.timer = null; savePrefs();
+  const i = issue(t.id); if (!i) return;
+  const h = Math.max(0.02, +((Date.now() - t.start) / 3600000).toFixed(2));
+  put('issues', {...i, worklog: [...(i.worklog || []), {h, note: 'Timer', by: CU.id, at: nowISO()}], updatedAt: nowISO()});
+  if (!silent) toast(`${hrs(h)} logged on ${i.key}`);
+}
+function renderTimer(){ const b = document.getElementById('timerPill'); if (!b) return; const t = P.timer && P.timer.uid === CU?.id ? P.timer : null; b.hidden = !t; if (t){ b.innerHTML = `<span class="rec"></span><b>${esc(issue(t.id)?.key || '')}</b><span class="num" id="timerTxt">${fmtClock(Date.now() - t.start)}</span>`; } }
+setInterval(() => { if (!P.timer) return; const el = document.getElementById('timerTxt'); if (el) el.textContent = fmtClock(Date.now() - P.timer.start); const d = document.getElementById('drTimer'); if (d) d.textContent = fmtClock(Date.now() - P.timer.start); }, 1000);
+
+/* ---------- repeating issues ---------- */
+function nextDate(base, rep){
+  if (rep === 'daily') return addDays(base, 1);
+  if (rep === 'weekly') return addDays(base, 7);
+  if (rep === 'weekdays'){ let d = addDays(base, 1); while ([0, 6].includes(new Date(d + 'T12:00:00').getDay())) d = addDays(d, 1); return d; }
+  if (rep === 'monthly'){ const [y, m, dd] = base.split('-').map(Number); const nm = new Date(y, m, 1), last = new Date(y, m + 1, 0).getDate(); return isoOf(new Date(nm.getFullYear(), nm.getMonth(), Math.min(dd, last))); }
+  return null;
+}
+function spawnRepeat(i){
+  const base = i.due && i.due >= today() ? i.due : today(), due = nextDate(base, i.repeat); if (!due) return;
+  const sp = i.sprint && sprint(i.sprint)?.state !== 'closed' ? i.sprint : (activeSprint(i.project)?.id || null);
+  const n = createIssue({project: i.project, type: i.type, title: i.title, desc: i.desc, priority: i.priority, assignee: i.assignee, labels: i.labels, points: i.points, estimate: i.estimate, parent: i.parent, sprint: sp, due});
+  put('issues', {...n, repeat: i.repeat}); toast(`Next one created: ${n.key} due ${fmtDate(due)}`);
+}
+
+/* ---------- stand-up ---------- */
+function lastWorkday(){ let d = addDays(today(), -1); while ([0, 6].includes(new Date(d + 'T12:00:00').getDay())) d = addDays(d, -1); return d; }
+function standup(){
+  const since = lastWorkday(), mine = S.issues.filter(i => i.assignee === CU.id);
+  const done = mine.filter(i => i.resolvedAt && i.resolvedAt.slice(0, 10) >= since && i.resolvedAt.slice(0, 10) < today());
+  const touched = S.issues.filter(i => !done.includes(i) && S.history.some(h => h.issue === i.id && h.by === CU.id && h.at.slice(0, 10) === since && h.field !== 'created') && !isDone(i));
+  const todayL = mine.filter(i => !isDone(i) && (catOf(i) === 'progress' || (i.due && i.due <= today())));
+  const blocked = mine.filter(i => !isDone(i) && i.flag);
+  return {since, done, touched, todayL, blocked};
+}
+function standupText(){
+  const s = standup(), line = i => `${i.key} ${i.title}`;
+  return [`Stand-up — ${CU.name} — ${new Date().toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'})}`,
+    `✅ Done (${fmtDate(s.since)}): ${s.done.map(line).join('; ') || 'nothing closed'}`, s.touched.length ? `🔧 Worked on: ${s.touched.map(line).join('; ')}` : '',
+    `▶️ Today: ${s.todayL.map(line).join('; ') || 'picking up new work'}`, `⛔ Blockers: ${s.blocked.map(line).join('; ') || 'none'}`].filter(Boolean).join('\n');
+}
+function standupCard(){
+  const s = standup(), li = arr => arr.length ? arr.map(i => `<button class="su-i" data-act="open-issue" data-id="${i.id}"><span class="ikey">${esc(i.key)}</span>${esc(i.title)}</button>`).join('') : '<div class="muted" style="font-size:12.5px;padding:2px 0 2px 40px">—</div>';
+  const sec = (ic, cls, l, arr) => `<div class="su-sec"><div class="su-h"><span class="sq ${cls} sm">${I(ic, 14)}</span>${l}<span class="bcount">${arr.length}</span></div>${li(arr)}</div>`;
+  return `<section class="card"><div class="card-hd"><h2>My stand-up</h2><span class="muted" style="font-size:12.5px">since ${fmtDate(s.since)}</span><span class="sp"></span><button class="btn sm" data-act="standup-copy">${I('copy', 14)} Copy for chat</button></div>
+    <div class="card-bd su-grid">${sec('ok', 'green', 'Done', s.done.concat(s.touched))}${sec('clock', 'blue', 'Today', s.todayL)}${sec('flag', 'red', 'Blockers', s.blocked)}</div></section>`;
+}
+
+/* ---------- command palette (Ctrl/⌘ K) ---------- */
+let pal = null;
+function openPal(q = ''){ pal = {q, idx: 0}; renderPal(); const x = document.getElementById('pal_q'); if (x){ x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }
+function closePal(){ pal = null; document.getElementById('palRoot').innerHTML = ''; }
+function palItems(){
+  const q = pal.q.trim(), ql = q.toLowerCase(), items = [];
+  const nav = (ic, label, sub, fn) => ({ic, label, sub, run: fn});
+  const key = issueByKey(q.toUpperCase()); if (key) items.push({ic: null, ty: key.type, label: `<span class="ikey">${esc(key.key)}</span> ${esc(key.title)}`, sub: `${lz(key)} Open issue`, html: true, run: () => { openIssue(key.id); setHash(); }});
+  if (q && canWrite()){ const p = proj(R.pid) || proj(P.recent[0]) || S.projects[0], pq = parseQuick(q);
+    if (p && pq.title && !key) items.push({ic: 'plus', label: `Create “${esc(pq.title)}”`, sub: `in ${esc(p.key)} ${quickChips(pq)}`, html: true, run: () => { const i = createQuick(q, p.id); if (i){ toast(`${i.key} created`); openIssue(i.id); setHash(); } }}); }
+  const iss = q ? S.issues.filter(i => i !== key && `${i.key} ${i.title} ${(i.labels || []).join(' ')}`.toLowerCase().includes(ql)).sort((a, b) => (isDone(a) - isDone(b)) || (b.updatedAt || '').localeCompare(a.updatedAt || '')).slice(0, 7)
+    : P.viewed.map(issue).filter(Boolean).slice(0, 5);
+  for (const i of iss) items.push({ic: null, ty: i.type, label: `<span class="ikey">${esc(i.key)}</span> ${esc(i.title)}`, sub: `${lz(i)} ${esc(proj(i.project)?.name || '')}`, html: true, run: () => { openIssue(i.id); setHash(); }});
+  for (const p of S.projects.filter(p => !q || `${p.name} ${p.key}`.toLowerCase().includes(ql)).slice(0, q ? 4 : 3)) items.push({ic: null, pav: p, label: esc(p.name), sub: `${p.key} · ${p.type === 'kanban' ? 'Kanban' : 'Scrum'} project`, html: true, run: () => go('p', p.id)});
+  const cmds = [['home', 'Your work', () => { R = {v: 'work'}; setHash(); }], ['folder', 'Projects', () => { R = {v: 'projects'}; setHash(); }], ['filter', 'Filters & search', () => { R = {v: 'filters'}; setHash(); }], ['dash', 'Dashboard', () => { R = {v: 'dashboard'}; setHash(); }], ['users', 'People', () => { R = {v: 'people'}; setHash(); }],
+    ...(R.v === 'p' ? [['board', 'Board', () => { R.pv = 'board'; setHash(); }], ['backlog', 'Backlog', () => { R.pv = 'backlog'; setHash(); }], ['list', 'List', () => { R.pv = 'list'; setHash(); }], ['timeline', 'Timeline', () => { R.pv = 'timeline'; setHash(); }], ['chart', 'Reports', () => { R.pv = 'reports'; setHash(); }]] : []),
+    ['target', 'My open issues', () => { filterQ = 'assignee:me status:open'; R = {v: 'filters'}; setHash(); }], ['alert', 'Overdue issues', () => { filterQ = 'due:overdue'; R = {v: 'filters'}; setHash(); }],
+    ['copy', 'Copy my stand-up', () => copyStandup()], ['moon', 'Toggle dark / light theme', () => toggleTheme()], ['keyboard', 'Keyboard shortcuts', () => { sheet = {k: 'keys'}; }],
+    ...(P.timer ? [['clock', `Stop timer (${issue(P.timer.id)?.key || ''})`, () => timerStop()]] : [])];
+  for (const [ic, l, fn] of cmds) if (!q || l.toLowerCase().includes(ql)) items.push(nav(ic, l, 'Go', fn));
+  return items.slice(0, 16);
+}
+function renderPal(){
+  const root = document.getElementById('palRoot'); if (!pal){ root.innerHTML = ''; return; }
+  const items = palItems(); pal.items = items; pal.idx = clamp(pal.idx, 0, Math.max(0, items.length - 1));
+  const inp = document.getElementById('pal_q'), keep = !!inp;
+  const list = items.map((it, k) => `<button class="pal-i ${k === pal.idx ? 'on' : ''}" data-act="pal-run" data-k="${k}">${it.pav ? pav(it.pav, 22) : it.ty ? tyIc(it.ty) : `<span class="pal-ic">${I(it.ic || 'arrowup', 16)}</span>`}<span class="pal-l">${it.html ? it.label : esc(it.label)}</span><span class="pal-s">${it.html ? it.sub : esc(it.sub || '')}</span></button>`).join('') || `<div class="empty" style="padding:18px">Nothing found</div>`;
+  if (keep){ document.getElementById('palList').innerHTML = list; return; }
+  root.innerHTML = `<div class="modal-bg" data-act="pal-bg"><div class="pal" role="dialog" aria-modal="true" aria-label="Command palette"><div class="pal-in">${I('search', 18)}<input id="pal_q" value="${esc(pal.q)}" placeholder="Search issues, projects, actions — or type a new task: Fix login @rahul !high #ui due:fri" autocomplete="off" aria-label="command"><kbd>Esc</kbd></div><div class="pal-list" id="palList">${list}</div>
+    <div class="pal-ft"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><b>@</b>person <b>!</b>high <b>#</b>label <b>due:</b>fri <b>~</b>points <b>every:</b>week</span></div></div></div>`;
+}
+function palRun(k){ const it = pal?.items?.[k]; closePal(); if (it){ it.run(); render(); } }
+function toggleTheme(){ const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); P.theme = dark ? 'light' : 'dark'; document.documentElement.dataset.theme = P.theme; savePrefs(); }
+function copyStandup(){ const t = standupText(); try{ navigator.clipboard.writeText(t).then(() => toast('Stand-up copied — paste it in your team chat'), () => { sheet = {k: 'standup'}; render(); }); }catch(e){ sheet = {k: 'standup'}; render(); } }
+SH.standup = () => drHd('My stand-up') + `<p class="muted" style="margin:0">Copy this and paste it into your team chat.</p><textarea class="code" readonly style="min-height:220px">${esc(standupText())}</textarea>`;
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return; const a = el.dataset.act;
+  switch (a){
+    case 'pal': openPal(); return;
+    case 'pal-bg': if (e.target === el) closePal(); return;
+    case 'pal-run': palRun(+el.dataset.k); return;
+    case 'mb-pick': mboxPick(+el.dataset.k); return;
+    case 'undo': doUndo(); return;
+    case 'sel': { e.stopPropagation(); const id = el.dataset.id; el.checked ? selIds.add(id) : selIds.delete(id); renderBulk(); const tr = el.closest('tr'); if (tr) tr.classList.toggle('sel', el.checked); return; }
+    case 'sel-all': { const boxes = [...document.querySelectorAll(`#main input[data-act=sel]`)]; for (const b of boxes){ b.checked = el.checked; el.checked ? selIds.add(b.dataset.id) : selIds.delete(b.dataset.id); b.closest('tr')?.classList.toggle('sel', el.checked); } renderBulk(); return; }
+    case 'bulk-clear': selIds.clear(); armed = null; render(); return;
+    case 'bulk-del': if (armed === 'bulk-del'){ const list = [...selIds].map(issue).filter(Boolean), gone = [];
+        for (const i of list){ for (const x of S.issues) if (x.id === i.id || x.parent === i.id || (x.links || []).some(l => l.id === i.id)) gone.push(['issues', plain(x)]); for (const c of S.comments) if (c.issue === i.id) gone.push(['comments', plain(c)]); }
+        for (const i of list) if (issue(i.id)) deleteIssue(i); selIds.clear(); armed = null; undoToast(`${list.length} issues deleted`, () => restoreDocs(gone)); render(); }
+      else { armed = 'bulk-del'; renderBulk(); } return;
+    case 'md-task': { e.stopPropagation(); const i = issue(sheet.id); if (!i || !canWrite()) return; const ls = (i.desc || '').split('\n'), n = +el.dataset.line; ls[n] = ls[n].replace(/\[( |x|X)\]/, m => m === '[ ]' ? '[x]' : '[ ]'); updateIssue(i, {desc: ls.join('\n')}); render(); return; }
+    case 'timer-start': timerStart(sheet.id); render(); return;
+    case 'timer-stop': timerStop(); render(); return;
+    case 'timer-open': if (P.timer){ openIssue(P.timer.id); setHash(); render(); } return;
+    case 'standup-copy': copyStandup(); return;
+  }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'pal_q' && pal){ pal.q = t.value; pal.idx = 0; renderPal(); return; }
+  if (t.id === 'c_text'){ setDraft('c', t.value); mentionScan(t); return; }
+  if (t.id === 'i_desc') setDraft('d', t.value);
+});
+document.addEventListener('change', e => {
+  const k = e.target.dataset?.bulk; if (k){ const v = e.target.value; if (v === '__') return;
+    if (k === 'status') bulkApply(i => { if (v.startsWith('cat:')){ const c = colsOf(proj(i.project)).find(c => c.cat === v.slice(4)); return c && c.id !== i.status ? {status: c.id} : null; } return i.status !== v ? {status: v} : null; }, 'Status changed');
+    if (k === 'assignee') bulkApply(i => (i.assignee || '') !== v ? {assignee: v || null} : null, 'Assignee changed');
+    if (k === 'priority') bulkApply(i => i.priority !== v ? {priority: v} : null, 'Priority changed');
+    if (k === 'sprint') bulkApply(i => (i.sprint || '') !== v && i.type !== 'epic' ? {sprint: v || null} : null, 'Sprint changed');
+    render(); return; }
+  const cw = e.target.dataset?.colwip; if (cw){ const p = proj(R.pid), n = Math.max(0, parseInt(e.target.value) || 0); put('projects', {...p, columns: colsOf(p).map(c => c.id === cw ? {...c, wip: n || null} : c)}); render(); }
+});
+document.addEventListener('keydown', e => {
+  if (pal){
+    if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); closePal(); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); pal.idx = clamp(pal.idx + (e.key === 'ArrowDown' ? 1 : -1), 0, (pal.items?.length || 1) - 1); renderPal(); document.querySelector('.pal-i.on')?.scrollIntoView({block: 'nearest'}); return; }
+    if (e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); palRun(pal.idx); return; }
+    return;
+  }
+  if (mbox.open && e.target.id === 'c_text'){
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); mbox.idx = clamp(mbox.idx + (e.key === 'ArrowDown' ? 1 : -1), 0, mbox.items.length - 1); mentionScan(e.target); return; }
+    if (e.key === 'Enter' || e.key === 'Tab'){ e.preventDefault(); e.stopPropagation(); mboxPick(mbox.idx); return; }
+    if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); mboxClose(); return; }
+  }
+  if (e.target.id === 'c_text' && e.key === 'Enter' && (e.metaKey || e.ctrlKey)){ e.preventDefault(); e.stopPropagation(); runForm(e.target.form); return; }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ if (needAuth()) return; e.preventDefault(); e.stopPropagation(); pal ? closePal() : openPal(); return; }
+  const typing = isTyping(e.target);
+  if (typing || needAuth() || modal) return;
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && undoFn){ e.preventDefault(); doUndo(); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === '/'){ e.preventDefault(); e.stopPropagation(); openPal(); return; }
+  if (sheet?.k === 'issue'){
+    const i = issue(sheet.id); if (!i) return; const k = e.key.toLowerCase(), ed = canWrite();
+    if (k === 'j' || k === 'k'){ const ids = [...new Set([...document.querySelectorAll('#main [data-act="open-issue"][data-id]')].map(x => x.dataset.id))]; const n = ids.indexOf(i.id); const nx = ids[n < 0 ? 0 : n + (k === 'j' ? 1 : -1)]; if (nx){ e.preventDefault(); openIssue(nx); setHash(); render(); } return; }
+    if (!ed) return;
+    if (k === 'a'){ e.preventDefault(); if (i.assignee !== CU.id){ updateIssue(i, {assignee: CU.id}); toast('Assigned to you'); render(); } return; }
+    if (k === 'm'){ e.preventDefault(); sheet.tab = 'comments'; renderSheet(); restoreDrafts(); document.getElementById('c_text')?.focus(); return; }
+    if (k === 'e'){ e.preventDefault(); sheet.editDesc = true; renderSheet(); restoreDrafts(); document.getElementById('i_desc')?.focus(); return; }
+    if (k === 'f'){ e.preventDefault(); updateIssue(i, {flag: !i.flag}); render(); return; }
+    if (k === 't'){ e.preventDefault(); P.timer?.id === i.id ? timerStop() : timerStart(i.id); render(); return; }
+    if (/^[1-9]$/.test(k)){ const c = colsOf(proj(i.project))[+k - 1]; if (c && c.id !== i.status){ e.preventDefault(); const before = plain(i); updateIssue(i, {status: c.id}); undoToast(`${i.key} → ${c.name}`, () => put('issues', before)); render(); } return; }
+  }
+}, true);
+
 /* ================= FIREBASE (own website) =================
    When config.js provides window.TECHFOS_FIREBASE_CONFIG, the app signs people in with Firebase Authentication
    and keeps the workspace in Cloud Firestore. firestore.rules enforces roles on the server. */

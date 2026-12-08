@@ -26,6 +26,19 @@ See **[DEPLOY.md](DEPLOY.md)** — Firebase sign-in, shared database, security r
 - **People** – roles (Admin, Member, Viewer), join requests, add people, edit, remove (their open issues become unassigned).
 - Keyboard: `C` create, `/` search, `G` then `B` board, `?` shortcuts, `Esc` close. Deep links like `#issue-WEB-5`. Light and dark theme. Works on phones.
 
+
+## Built for daily use
+- **Ctrl/⌘ K command palette** — jump to any issue (type `WEB-12`), project or page, run actions, or create a task in one line.
+- **Quick-add syntax** (palette and backlog): `Fix login @rahul !high #ui due:fri ~3 every:week` → assignee, priority (`!` high, `!!` highest, `!low`), labels, due date (`today`, `tomorrow`, `mon`…`sun`, `+3d`, `+2w`, `2026-12-20`, `20/12`), story points, repeat. Start with `bug:` or `story:` to set the type.
+- **Keyboard first** — with an issue open: `A` assign to me, `M` comment (`Ctrl+Enter` sends), `E` edit description, `1–9` move to column, `F` flag, `T` start/stop timer, `J`/`K` next/previous issue. `Ctrl+Z` undoes the last move, bulk change or delete.
+- **Undo** — every drag, delete and bulk change shows an Undo button for 8 seconds.
+- **Bulk edit** — tick issues in List or Filters to change status, assignee, priority, sprint or labels together, or delete them.
+- **Timer** — start a timer on an issue; stopping it logs the time in the work log. The running timer stays visible in the top bar.
+- **Repeating issues** — set Repeat (daily, weekdays, weekly, monthly); when one is done the next is created with the next due date.
+- **My stand-up** — "Your work" shows what you finished since the last working day, what is on today and your blockers; one click copies it for WhatsApp/Slack.
+- **Markdown** in descriptions and comments — bold, italic, code, lists, headings, quotes, links, and `- [ ]` checklists you can tick right in the description. Writing an issue key like `WEB-12` links it.
+- **@mention suggestions** while typing, **drafts** that survive a reload, **WIP limits** per board column, and the app reopens where you left off.
+
 ## Notes
 - Desktop passwords are hashed but stored in this browser — fine for a shared office PC, not server-grade security.
 - In the shared online version, roles are enforced by the app; anyone the page is shared with can technically change data.
