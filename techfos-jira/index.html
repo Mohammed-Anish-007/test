@@ -1536,7 +1536,7 @@ document.addEventListener('change', e => {
   if (t.id === 'cr_proj' || t.id === 'cr_type'){ modal.pid = document.getElementById('cr_proj').value; modal.type = document.getElementById('cr_type').value; modal.sprint = ''; modal.parent = ''; renderModal(); return; }
   if (t.id === 'restoreIn' && t.files[0]){ const r = new FileReader(); r.onload = () => { try{ const d = JSON.parse(r.result); if (!Array.isArray(d.issues) || !Array.isArray(d.projects)) throw 0; for (const c of COLLS) if (c !== 'members') for (const o of d[c] || []) put(c, o); for (const m of d.members || []) if (!member(m.id)) put('members', m); if (d.ws){ S.ws = d.ws; putWs(); } sheet = null; toast('Backup restored'); render(); }catch(x){ toast('This file is not a valid backup'); } }; r.readAsText(t.files[0]); }
 });
-document.addEventListener('submit', e => {
+const formHandler = e => {
   e.preventDefault();
   const f = e.target.id, v = id => document.getElementById(id)?.value?.trim() ?? '';
   const icf = e.target.dataset?.icf;
@@ -1582,7 +1582,12 @@ document.addEventListener('submit', e => {
     const first = S.members.length === 0, id = uid(); if (first){ S.ws = {name: v('su_ws') || 'My workspace', demo: false}; putWs(); }
     put('members', {id, name: v('su_name'), email, pw: hashPw(email, document.getElementById('su_pw').value), title: v('su_title'), role: first ? 'admin' : 'member', status: first ? 'active' : 'pending', color: hue(id), joined: nowISO()});
     P.mid = id; savePrefs(); authErr = ''; R = {v: first ? 'projects' : 'work'}; render(); return; }
-});
+};
+/* Forms are handled directly so they also work where the page runs in a sandbox that blocks form submission */
+document.addEventListener('submit', formHandler);
+function runForm(f){ if (!f.checkValidity()){ f.reportValidity(); return; } formHandler({target: f, preventDefault(){}}); }
+document.addEventListener('click', e => { const b = e.target.closest?.('button[type=submit]'); if (!b || !b.form) return; e.preventDefault(); runForm(b.form); }, true);
+document.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.isComposing) return; const t = e.target; if (!t.form || t.tagName === 'TEXTAREA' || t.tagName === 'BUTTON' || t.type === 'checkbox') return; e.preventDefault(); runForm(t.form); }, true);
 /* drag and drop on boards */
 let dragId = null;
 document.addEventListener('dragstart', e => { const c = e.target.closest?.('[data-tid]'); if (!c) return; dragId = c.dataset.tid; e.dataTransfer.effectAllowed = 'move'; try{ e.dataTransfer.setData('text/plain', dragId); }catch(x){} c.classList.add('dragging'); });
